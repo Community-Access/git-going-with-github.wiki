@@ -190,18 +190,28 @@ gh pr list --search "review-requested:@me"
 
 ### Pull Request Tree Structure
 
-```text
-GitHub Pull Requests
-+-- My Pull Requests
-|   +-- Assigned to Me
-|   +-- Created by Me
-|   +-- Waiting for my Review
-|   +-- All Open
-+-- [Repository Name]
-|   +-- Local Pull Request Branches (checked out locally)
-|   +-- All Open Pull Requests
-|   +-- All Closed Pull Requests
+The GitHub Pull Requests panel has two top-level sections. "My Pull Requests" contains four filters: Assigned to Me, Created by Me, Waiting for my Review, and All Open. The repository section shows Local Pull Request Branches (checked out locally), All Open Pull Requests, and All Closed Pull Requests.
+
+<details>
+<summary>Visual diagram (Mermaid)</summary>
+
+```mermaid
+graph TD
+    accTitle: GitHub Pull Requests panel tree structure
+    accDescr: The panel has two sections. My Pull Requests contains Assigned to Me, Created by Me, Waiting for my Review, and All Open. The Repository section shows Local Branches, All Open, and All Closed.
+    ROOT["GitHub Pull Requests"]
+    ROOT --> MY["My Pull Requests"]
+    MY --> ASSIGNED["Assigned to Me"]
+    MY --> CREATED["Created by Me"]
+    MY --> WAITING["Waiting for my Review"]
+    MY --> ALLOPEN["All Open"]
+    ROOT --> REPO["Repository Name"]
+    REPO --> LOCAL["Local Pull Request Branches\n(checked out locally)"]
+    REPO --> OPEN["All Open Pull Requests"]
+    REPO --> CLOSED["All Closed Pull Requests"]
 ```
+
+</details>
 
 #### Screen reader announcement example
 

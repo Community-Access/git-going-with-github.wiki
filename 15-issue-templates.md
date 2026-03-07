@@ -193,16 +193,26 @@ Without this context, maintainers ask follow-up questions - which delays the fix
 
 Templates live in a specific folder in your repository:
 
-```text
-your-repo/
-+-- .github/
-    +-- ISSUE_TEMPLATE/
-    |   +-- bug_report.md         ← Markdown template
-    |   +-- feature_request.md    ← Markdown template
-    |   +-- accessibility-bug.yml ← YAML form template
-    |   +-- config.yml            ← Template chooser configuration
-    +-- pull_request_template.md  ← PR template (singular)
+Templates live inside your-repo/.github/. The ISSUE_TEMPLATE/ subfolder contains: bug_report.md (Markdown template), feature_request.md (Markdown template), accessibility-bug.yml (YAML form template), and config.yml (template chooser configuration). The pull_request_template.md file sits directly in .github/, not inside ISSUE_TEMPLATE/.
+
+<details>
+<summary>Visual diagram (Mermaid)</summary>
+
+```mermaid
+graph TD
+    accTitle: Issue template folder structure
+    accDescr: Templates live in your-repo/.github/. The ISSUE_TEMPLATE subfolder has bug_report.md, feature_request.md, accessibility-bug.yml, and config.yml. The pull_request_template.md sits directly in .github/.
+    REPO["your-repo/"]
+    REPO --> GH[".github/"]
+    GH --> IT["ISSUE_TEMPLATE/"]
+    IT --> BUG["bug_report.md\nMarkdown template"]
+    IT --> FEAT["feature_request.md\nMarkdown template"]
+    IT --> A11Y["accessibility-bug.yml\nYAML form template"]
+    IT --> CONFIG["config.yml\nTemplate chooser configuration"]
+    GH --> PRT["pull_request_template.md\nPR template (singular)"]
 ```
+
+</details>
 
 **Markdown templates (`.md`):** Traditional template format. Pre-fills a text editor with structured Markdown content. Contributors edit the template directly, replacing instructions and placeholder text with their own content.
 
