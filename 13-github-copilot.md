@@ -8,7 +8,15 @@
 >
 > This guide covers GitHub Copilot: inline code suggestions, Copilot Chat (conversational assistance), custom instructions vs custom agents, effective prompting for non-code contributions, and using Accessible View to read AI-generated responses.
 >
-> **Prerequisites:** [VS Code Setup & Accessibility Basics](10-vscode-basics.md), [Git & Source Control in VS Code](11-git-source-control.md)
+> **Official GitHub Accessibility Guides:** GitHub publishes two developer guides and an NVDA-focused screen reader guide for Copilot:
+>
+> - [Using GitHub Copilot in Visual Studio Code with a Screen Reader](https://accessibility.github.com/documentation/guide/github-copilot-vsc/) - NVDA-specific setup, audio cues, inline suggestions, inline chat, chat view, and built-in actions
+> - [Optimizing GitHub Copilot for Accessibility with Custom Instructions](https://accessibility.github.com/documentation/guide/copilot-instructions/) - writing effective custom instructions at org, repo, and personal levels
+> - [Getting Started with GitHub Copilot Custom Agents for Accessibility](https://accessibility.github.com/documentation/guide/getting-started-with-agents/) - creating and invoking custom agents in VS Code and on GitHub.com
+>
+> This chapter covers the same material with additional perspectives and workshop context. Use the official guides as companion references.
+>
+> **Prerequisites:** [VS Code Setup & Accessibility Basics](05-vscode-accessibility.md), [Git & Source Control in VS Code](11-git-source-control.md)
 >
 > **Mac keyboard shortcuts:** Throughout this chapter, all `Ctrl+` shortcuts use `Cmd+` on Mac, and `Alt+` shortcuts use `Option+` on Mac. Key equivalents: `Ctrl+Shift+I` → `Cmd+Shift+I` (Chat), `Ctrl+I` → `Cmd+I` (inline chat), `Alt+F2` → `Option+F2` (Accessible View), `Ctrl+/` → `Cmd+/` (insert suggestion). See the [Keyboard Shortcuts Reference](#8-keyboard-shortcuts-reference) at the end of this chapter for the complete list.
 
@@ -22,44 +30,128 @@ Chapter 13 introduces **GitHub Copilot** for AI-assisted documentation and writi
 - **Challenge count:** 3 guided challenges
 - **Automation check:** none (tool configuration is account-local and account-specific)
 - **Evidence:** issue comment with checklist of completed actions
-- **Pattern:** install -> prompt -> use
+- **Pattern:** install, prompt, apply, reflect
 
-### Chapter 13 Guided Challenges (No Bot Validation)
+### Chapter 13 Challenge Set
 
-For this workshop, Chapter 13 focuses on learning Copilot's interface and practicing effective prompting:
+1. **Install GitHub Copilot and sign in** - add the Copilot Chat extension and authenticate.
+2. **Ask Copilot to explain a codebase** - clone the sci-fi themes repo and use Copilot Chat to understand it.
+3. **Ask Copilot to create something new** - prompt Copilot to generate a custom theme and apply it.
 
-1. **Install GitHub Copilot and sign in**
-   - Install the GitHub Copilot Chat extension from Extensions sidebar and authenticate.
+### Challenge 13.1 Step-by-Step: Install and Sign In
 
-2. **Clone the sci-fi themes repo and ask Copilot to explain it**
-   - Clone `https://github.com/community-access/vscode-sci-fi-themes.git`
-   - Open Copilot Chat (`Ctrl+Shift+I` / Mac: `Cmd+Shift+I`)
-   - Ask: "What does the `chat.agent.thinking.phrases` setting do in VS Code?"
-   - Read Copilot's explanation and apply one theme to your settings.json
+**Goal:** Install the GitHub Copilot Chat extension and verify it responds to prompts.
 
-3. **Ask Copilot to create a custom theme**
-   - In Copilot Chat, ask: "Create a custom GitHub Copilot thinking phrases theme for [your favorite universe - Dune, Marvel, Studio Ghibli, etc.]"
-   - Copilot generates a new theme
-   - Copy the result into a new file and apply it to your settings.json
-   - Reload VS Code and enjoy your personalized Copilot experience!
+**Where you are working:** VS Code desktop with the `learning-room` repository open.
+
+**Estimated time:** 3-5 minutes.
+
+1. Open the Extensions sidebar: `Ctrl+Shift+X` (Mac: `Cmd+Shift+X`).
+2. Type `GitHub Copilot` in the search box and press `Enter`.
+3. Find **GitHub Copilot** (publisher: GitHub) in the results. Activate **Install**.
+4. VS Code may also install **GitHub Copilot Chat** automatically. If not, search for it separately and install it.
+5. After installation, VS Code prompts you to sign in. Activate **Sign in to GitHub** and complete the OAuth flow in your browser.
+6. Verify Copilot is active: open Copilot Chat with `Ctrl+Shift+I` (Mac: `Cmd+Shift+I`). Type `Hello, are you working?` and press `Enter`. Copilot should respond.
+
+**Screen reader tip:** The Copilot Chat panel opens as a sidebar. Your screen reader announces responses as they stream in. Press `Alt+F2` (Accessible View) to read the full response in a plain text buffer if streaming is hard to follow.
+
+**You are done when:** Copilot Chat responds to a test prompt.
+
+### Challenge 13.2 Step-by-Step: Explain a Codebase
+
+**Goal:** Use Copilot Chat to understand an unfamiliar repository by asking targeted questions.
+
+**Where you are working:** VS Code with the sci-fi themes repository cloned.
+
+**Estimated time:** 10-15 minutes.
+
+1. Open the Command Palette: `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`).
+2. Run `Git: Clone` and paste: `https://github.com/community-access/vscode-sci-fi-themes.git`
+3. Open the cloned repository when VS Code prompts.
+4. Open Copilot Chat: `Ctrl+Shift+I` (Mac: `Cmd+Shift+I`).
+5. Ask Copilot: "What does the `chat.agent.thinking.phrases` setting do in VS Code?"
+6. Read the response. Use `Alt+F2` (Accessible View) if needed to read the full text.
+7. Ask a follow-up: "How do I apply one of these themes to my settings.json?"
+8. Follow Copilot's instructions to apply one theme to your `settings.json` file.
+
+**You are done when:** You have asked Copilot at least two questions and applied one setting change.
+
+### Challenge 13.3 Step-by-Step: Create Something New
+
+**Goal:** Use Copilot as a creative collaborator to generate a custom config and apply it.
+
+**Where you are working:** VS Code with Copilot Chat open.
+
+**Estimated time:** 10-15 minutes.
+
+1. Open Copilot Chat: `Ctrl+Shift+I` (Mac: `Cmd+Shift+I`).
+2. Type a creative prompt: "Create a custom GitHub Copilot thinking phrases theme for [your favorite universe - Dune, Marvel, Studio Ghibli, Star Trek, etc.]"
+3. Read Copilot's generated theme. It should include an array of themed phrases.
+4. Copy the generated content: select all text in the Copilot response, then `Ctrl+C` (Mac: `Cmd+C`).
+5. Open your `settings.json`: Command Palette, then `Preferences: Open User Settings (JSON)`.
+6. Paste the theme configuration into your settings.
+7. Save with `Ctrl+S` and reload VS Code: Command Palette, then `Developer: Reload Window`.
+8. Test your new theme by asking Copilot a question and watching the thinking phrases.
+
+**Screen reader tip:** Copilot Chat responses can be long. Use `Alt+F2` (Accessible View) to read them in a plain text buffer where you can copy text more easily.
+
+**You are done when:** Your personalized thinking phrases appear when Copilot is processing a response.
+
+### Completing Chapter 13: Submit Your Evidence
+
+Open your **assigned Chapter 13 challenge issue** and post a completion comment:
+
+```text
+Chapter 13 completed:
+- Copilot installed and signed in: yes / no
+- Asked Copilot to explain a setting: yes / no
+- Applied a setting from Copilot's suggestion: yes / no
+- Created a custom theme: yes / no
+- My theme universe: [your choice]
+```
+
+Close your Chapter 13 challenge issues when done.
 
 ### Expected Outcomes
 
 - Student can install and authenticate GitHub Copilot Chat.
 - Student can ask Copilot effective questions about code and settings.
-- Student can use Copilot's output to customize their development environment in fun and creative ways.
+- Student can use Copilot's output to customize their development environment.
+- Student understands Copilot as a tool to explain and create, not just autocomplete.
 
 ### If You Get Stuck
 
-1. If extension installation fails, reload VS Code with `Ctrl+Shift+P` → "Developer: Reload Window".
-2. If OAuth sign-in fails, verify your GitHub account is active in the browser first.
-3. If Chat panel doesn't open, try `Ctrl+Shift+I` (Windows) or `Cmd+Shift+I` (Mac).
-4. If Chat seems unresponsive, click the model selector at bottom of Chat and confirm you're signed in.
-5. Ask facilitator to help verify Copilot is activated and show you one prompt.
+1. Extension installation fails? Reload VS Code: `Ctrl+Shift+P`, then `Developer: Reload Window`.
+2. OAuth sign-in fails? Verify your GitHub account is active in the browser first, close VS Code and retry.
+3. Chat panel does not open? Try `Ctrl+Shift+I` (Mac: `Cmd+Shift+I`). If still nothing, check that the Copilot Chat extension is installed (not just the base Copilot extension).
+4. Copilot seems unresponsive? Click the model selector at the bottom of Chat panel and confirm you are signed in.
+5. Cannot copy from Copilot response? Use `Alt+F2` (Accessible View) to get the text in a copyable buffer.
+6. Ask facilitator to verify Copilot is activated and show you one example prompt.
+
+> **Continue learning:** The GitHub Skills courses [Getting Started with GitHub Copilot](https://github.com/skills/getting-started-with-github-copilot) and [Customize Your GitHub Copilot Experience](https://github.com/skills/customize-copilot) cover Copilot setup, prompting, and personalization. See [Appendix Z](appendix-z-github-skills-catalog.md) for the full catalog.
 
 ### Learning Moment
 
-AI assistance amplifies clarity. Using Copilot as a brainstorming partner helps you write documentation that others can actually understand.
+AI assistance amplifies clarity. Using Copilot as a brainstorming partner helps you write documentation that others can actually understand. The prompting skill you practiced here - asking specific questions, iterating on responses, applying results - transfers to every AI tool you will use in your career.
+
+### Learning Pattern Used in This Chapter
+
+1. Install the tool and verify it works before starting the task.
+2. Use the tool to explore and understand (ask questions, read responses).
+3. Use the tool to create something new (generate, customize, apply).
+4. Reflect on when the tool helped and when your own judgment was better.
+
+### About Learning Cards in This Chapter
+
+Throughout this chapter, look for expandable "learning cards" that show how to accomplish each task from different perspectives. Not every section has every card - only the cards that add meaningful guidance for that topic are included.
+
+| Card | Who it helps |
+| ---- | ------------ |
+| Visual / mouse | Sighted users who primarily use a mouse or trackpad |
+| Low vision | Users who zoom to 200%+, use high contrast, or increase font sizes |
+| NVDA / JAWS (Windows) | Screen reader users on Windows |
+| VoiceOver (macOS) | Screen reader users on Mac |
+| CLI | Users who prefer the terminal with `gh copilot` commands |
 
 
 ## Table of Contents
@@ -90,6 +182,8 @@ GitHub Copilot is an AI pair programmer that suggests code and text completions 
 **Copilot Free tier:** Available for all GitHub users. Provides access to inline suggestions and Copilot Chat with usage limits. No payment required for this workshop.
 
 **Screen reader support:** Copilot is fully accessible with screen readers. Suggestions are announced via ARIA live regions, and Accessible View provides complete access to Chat responses.
+
+> **Screen reader optimized mode:** Press `Shift+Alt+F1` (Mac: `Shift+Option+F1`) to toggle VS Code's screen reader optimized mode. This adjusts how Copilot suggestions are announced, disables ghost text that cannot be read by screen readers, and routes all suggestion content through Accessible View. If your screen reader is detected at startup, VS Code enables this mode automatically. You can also set it manually in Settings: `editor.accessibilitySupport: "on"`.
 
 
 ## 2. Installing GitHub Copilot
@@ -153,6 +247,18 @@ Copilot suggests completions as you type, displayed as gray "ghost text" after y
 <summary>Visual / mouse users</summary>
 
 The suggestion appears as **gray "ghost text"** after your cursor - a preview of what Copilot thinks you want to type next. It's there but not inserted; press `Tab` to accept it or `Escape` to dismiss.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast, enlarged fonts)</summary>
+
+Ghost text is intentionally low-contrast (gray on white). At high zoom levels this can be nearly invisible.
+
+- **Increase ghost text contrast:** Open Settings (`Ctrl+,`), search `editorGhostText`, then customize `editor.ghostText.foreground` in your color theme to a darker shade such as `#555555`.
+- **Use Accessible View instead:** Press `Alt+F2` when a suggestion appears. The suggestion text renders at your configured font size in a separate pane, making it far easier to read at 200%+ zoom.
+- **Word-by-word acceptance** (`Ctrl+Right Arrow`) lets you watch each word appear at full contrast before deciding whether to continue.
+- **High Contrast themes** do not automatically restyle ghost text. The color customization above is the most reliable fix.
 
 </details>
 
@@ -259,6 +365,16 @@ If suggestions are distracting:
 </details>
 
 <details>
+<summary>Low vision users</summary>
+
+The Copilot status bar icon (`><`) can be tiny at standard DPI. Use the Command Palette approach instead:
+
+- `Ctrl+Shift+P` → type "Copilot: Toggle Completions" → press `Enter`
+- This toggles inline suggestions on/off without needing to find a small icon.
+
+</details>
+
+<details>
 <summary>Screen reader users (NVDA / JAWS / VoiceOver)</summary>
 
 #### Temporarily disable via Command Palette
@@ -290,6 +406,49 @@ Opens a chat prompt directly in the editor, anchored to your cursor. Results app
 **Quick Chat (floating):** `Ctrl+Shift+Alt+I` (Windows) / `Cmd+Shift+Ctrl+I` (macOS)
 
 Opens a floating chat dialog that doesn't take up sidebar space.
+
+<details>
+<summary>Low vision users (zoom, high contrast, enlarged fonts)</summary>
+
+At 200%+ zoom the Chat sidebar can squeeze the editor to a narrow column.
+
+- **Use Quick Chat** (`Ctrl+Shift+Alt+I`) instead of the panel - it floats over the editor and closes when you press `Escape`, so you keep your full editor width.
+- **Resize the Chat panel** by dragging its left edge or pressing `Ctrl+Shift+P` and running `View: Reset Panel Size`.
+- **Increase Chat font size:** Settings (`Ctrl+,`), search `chat.editor.fontSize`, and set it to match your editor font size.
+- **Mode and model selectors:** At high zoom the bottom toolbar may wrap to two lines. Tab through the controls - the mode dropdown and model picker are always present even if visually cut off.
+
+</details>
+
+<details>
+<summary>CLI users (gh copilot)</summary>
+
+If you prefer the terminal, `gh copilot` lets you ask Copilot questions without opening VS Code Chat at all.
+
+**Install the extension (one time):**
+
+```bash
+gh extension install github/gh-copilot
+```
+
+**Ask a general question:**
+
+```bash
+gh copilot suggest "How do I squash the last 3 commits?"
+```
+
+Copilot responds with a suggested command you can copy and run.
+
+**Explain a command you don't recognize:**
+
+```bash
+gh copilot explain "git rebase -i HEAD~3"
+```
+
+Copilot returns a plain-language explanation.
+
+**When to use CLI vs Chat:** Use `gh copilot` when you are already in a terminal session and want a quick answer without switching windows. Use VS Code Chat when you need workspace context (`@workspace`), file references, or multi-turn conversations.
+
+</details>
 
 ### Chat Modes
 
@@ -326,6 +485,18 @@ Copilot gives you access to AI models from OpenAI, Anthropic (Claude), Google (G
 - **High cost to avoid unless needed:** Claude Opus 4.6 (3× cost) - powerful but reserve for the most demanding work
 
 For the complete model comparison, strengths, weaknesses, and plan availability, see [Appendix X: GitHub Copilot AI Models Reference](appendix-x-copilot-models.md).
+
+<details>
+<summary>Low vision users - finding the mode and model controls</summary>
+
+Both the **mode selector** and **model picker** sit in the toolbar at the bottom of the Chat input area. At 200%+ zoom they may be cropped or wrapped.
+
+- **Keyboard access:** From the Chat input field, press `Tab` repeatedly to move through the toolbar controls. Each control announces its current value (for example, "Ask" for the mode or "Auto" for the model).
+- **Opening the dropdown:** Press `Space` or `Enter` on the control, then use `Arrow` keys to browse options. Press `Enter` to select.
+- **If the controls are visually hidden at high zoom:** They are still in the Tab order. Keep pressing `Tab` past the Send button and you will reach them.
+- **Alternative:** Open the Command Palette (`Ctrl+Shift+P`) and type "Copilot: Select Model" or "Copilot: Change Chat Mode" to access these controls without finding them visually.
+
+</details>
 
 ### Chat Interface Structure
 
@@ -374,7 +545,7 @@ For the complete model comparison, strengths, weaknesses, and plan availability,
 
 | Goal | Example Prompt |
 | ------  | ----------------  |
-| Understand a file | `Explain what @10-vscode-basics.md covers in plain language` |
+| Understand a file | `Explain what @05-vscode-accessibility.md covers in plain language` |
 | Improve documentation | `This section is unclear. Rewrite it for a first-time contributor using a screen reader: [paste text]` |
 | Check tone | `Review this PR description for tone. Is it clear, respectful, and helpful? Suggest improvements.` |
 | Draft content | `Write a section on keyboard navigation in VS Code for screen reader users` |
@@ -426,6 +597,26 @@ Type `/` in Copilot Chat to see available commands:
 2. Open Chat: `Ctrl+Shift+I` (Mac: `Cmd+Shift+I`)
 3. Type `/explain`
 4. Copilot explains the structure and purpose
+
+### Built-in Actions via Command Palette
+
+Copilot registers actions directly in the Command Palette. This provides a discoverable way to use Copilot without remembering slash commands or keyboard shortcuts.
+
+1. Open Command Palette: `F1` or `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`)
+2. Type `copilot`
+3. Browse the list of available actions
+
+Useful built-in actions include:
+
+| Action | What It Does |
+| ------ | ------------ |
+| Copilot: Explain This | Explains the selected code or text |
+| Copilot: Generate Docs | Generates documentation for the selected code |
+| Copilot: Generate Tests | Creates test cases for the selected code |
+| Copilot: Fix This | Suggests a fix for the selected code |
+| Copilot: Review and Comment | Reviews selected code and adds comments |
+
+> **Screen reader tip:** After pressing `F1` and typing `copilot`, use `Down Arrow` to browse the filtered list. Your screen reader announces each action name. Press `Enter` to run the selected action on your current selection.
 
 
 ## 5. Effective Prompting for Documentation Work
@@ -719,10 +910,20 @@ Be specific about skills and responsibilities; avoid broad personas that may int
 
 **Contribute effective instructions** to [github.com/github/awesome-copilot](https://github.com/github/awesome-copilot) so others benefit from your organization's work.
 
+#### Accessibility Resources for Custom Instructions
+
+These resources can help you write better accessibility-focused custom instructions and evaluate Copilot's output:
+
+- **A11y LLM Evaluation Report** - GitHub's own evaluation of how well LLMs handle accessibility tasks, with practical benchmarks: [Accessibility LLM Evaluation](https://githubnext.com/projects/a11y-llm-eval)
+- **Beast Mode Accessibility Prompt** - A community-maintained, comprehensive accessibility prompt that you can adapt for your own instructions: referenced in [github.com/github/awesome-copilot](https://github.com/github/awesome-copilot)
+- **Markdown Accessibility Review Guidelines** - A practical guide for reviewing Markdown output for accessibility, useful as a reference when writing documentation-focused instructions: [Markdown Accessibility](https://github.com/github/accessibility/blob/main/docs/markdown-accessibility.md)
+
 
 ## 7. Using Accessible View with Copilot Responses
 
 Copilot Chat responses stream in token by token. This is visually nice but can fragment screen reader announcements. **Accessible View** provides complete, structured access to generated content.
+
+> **Not just for screen readers:** Accessible View is also valuable for low vision users. It renders text at your configured editor font size in a clean pane without the Chat panel's smaller default font, cramped layout, or streaming animation.
 
 ### Why Use Accessible View for Copilot
 
@@ -821,6 +1022,7 @@ When Copilot suggests code or Markdown:
 
 | Action | Windows/Linux | macOS |
 | --------  | ---------------  | -------  |
+| Toggle screen reader optimized mode | `Shift+Alt+F1` | `Shift+Option+F1` |
 | Open Accessible View | `Alt+F2` | `Option+F2` |
 | Open Accessible Help | `Alt+H` | `Option+H` |
 | Close Accessible View | `Escape` | `Escape` |
@@ -837,7 +1039,31 @@ When Copilot suggests code or Markdown:
 | Explorer | `Ctrl+Shift+E` | `Cmd+Shift+E` |
 | Terminal | `Ctrl+Backtick` | `Ctrl+Backtick` |
 
+### GitHub.com Shortcuts (Not VS Code)
+
+These shortcuts work on GitHub.com in your browser, not inside VS Code. Students sometimes confuse them with Copilot shortcuts because they involve similar key combinations.
+
+| Action | Shortcut | What it opens |
+| ------ | -------- | ------------- |
+| Open github.dev web editor | `.` (period key) | A lightweight VS Code editor in your browser tab. Read-only for most operations. Copilot is **not** available here. |
+| Open in a Codespace | `,` (comma key) | A full cloud development environment with a terminal. Copilot **is** available if your account has access. |
+
+> **Ctrl+. versus the period key:** On a GitHub repository page, pressing the `.` (period) key alone opens github.dev. This is different from `Ctrl+.` inside VS Code, which opens the Quick Fix menu. If you press `Ctrl+.` on GitHub.com, it opens the GitHub Command Palette, not github.dev. These three actions share similar keys but do completely different things depending on where you press them.
+
+> **Screen reader note:** When github.dev opens, your browser tab reloads into a VS Code-like interface. Your screen reader may announce "Visual Studio Code" or "GitHub Dev Editor." This is a web page, not the desktop application. Press `Ctrl+Shift+P` to confirm you are in github.dev by reading the title bar.
+
 **Complete keyboard reference:** See [Appendix M: VS Code Accessibility Reference](appendix-m-vscode-accessibility-reference.md)
+
+### Video Tutorials (Screen Reader Demonstrations)
+
+GitHub's accessibility team has published screen reader walkthroughs for each major Copilot feature:
+
+- [Inline suggestions with a screen reader](https://www.youtube.com/watch?v=SaqemiAR1yk) - accepting, rejecting, and reviewing ghost text suggestions with NVDA
+- [Inline chat with a screen reader](https://www.youtube.com/watch?v=wJfiVSaq7HA) - using `Ctrl+I` to edit code in place with screen reader feedback
+- [Chat view with a screen reader](https://www.youtube.com/watch?v=4pGMzWqFnSQ) - navigating the Chat panel, reading responses, and using Accessible View
+- [Built-in actions with a screen reader](https://www.youtube.com/watch?v=GalGp3kMPKY) - running Copilot commands from the Command Palette
+
+> **Tip:** These videos show NVDA with VS Code on Windows. The workflows apply to JAWS and VoiceOver with minor shortcut differences noted in each section above.
 
 
 ## Troubleshooting
@@ -904,4 +1130,4 @@ When Copilot suggests code or Markdown:
 
 *Next: [Accessible Code Review](14-accessible-code-review.md)*
 *Back: [GitHub Pull Requests Extension](12-github-pull-requests-extension.md)*
-*Related: [VS Code Setup & Accessibility Basics](10-vscode-basics.md) | [Appendix M: VS Code Accessibility Reference](appendix-m-vscode-accessibility-reference.md) | [Appendix W: GitHub Copilot Reference](appendix-w-github-copilot-reference.md) | [Appendix X: AI Models Reference](appendix-x-copilot-models.md)*
+*Related: [VS Code Setup & Accessibility Basics](05-vscode-accessibility.md) | [Appendix M: VS Code Accessibility Reference](appendix-m-vscode-accessibility-reference.md) | [Appendix W: GitHub Copilot Reference](appendix-w-github-copilot-reference.md) | [Appendix X: AI Models Reference](appendix-x-copilot-models.md)*

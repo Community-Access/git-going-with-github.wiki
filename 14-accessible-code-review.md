@@ -4,7 +4,7 @@
 
 ## Conducting Pull Request Reviews with a Screen Reader
 
-> This guide is focused entirely on the **reviewer experience** - navigating diffs, reading changes, leaving comments, and submitting a review - using only your keyboard and screen reader. For the full pull request lifecycle (opening PRs, merge options, conflict resolution), see [Working with Pull Requests](05-working-with-pull-requests.md).
+> This guide is focused entirely on the **reviewer experience** - navigating diffs, reading changes, leaving comments, and submitting a review - using only your keyboard and screen reader. For the full pull request lifecycle (opening PRs, merge options, conflict resolution), see [Working with Pull Requests](06-working-with-pull-requests.md).
 >
 > **Learning Room connection:** The exercises in this chapter use files from the Learning Room repository. You will review PRs that modify `docs/keyboard-shortcuts.md` (shortcut tables with intentional errors), `docs/setup-guide.md` (broken links and incomplete steps), and `docs/welcome.md` (`[TODO]` sections to complete). These are the same files you work on during the Day 1 contribution sprint.
 
@@ -16,42 +16,118 @@ Chapter 14 is the **code review chapter** focused on practicing constructive fee
 - **Challenge count:** 2 guided challenges
 - **Automation check:** none (review quality is subjective and human-focused)
 - **Evidence:** issue comment with summary of review and feedback posted
-- **Pattern:** review -> comment -> verdict
+- **Pattern:** navigate diff, comment on specifics, submit verdict
 
-### Chapter 14 Guided Challenges (No Bot Validation)
+### Chapter 14 Challenge Set
 
-For this workshop, Chapter 14 focuses on building review skills and giving constructive feedback:
+1. **Review a practice PR and leave 2-3 inline comments** - read the diff line by line, find specific items to comment on, and post constructive feedback.
+2. **Submit a formal review verdict** - complete your review by choosing approve, request changes, or comment only.
 
-1. **Review a practice PR and leave 2-3 inline comments**
-   - Check out or view an assigned practice PR, read the diff, and post constructive feedback on 2-3 specific lines.
+### Challenge 14.1 Step-by-Step: Review a PR and Leave Inline Comments
 
-2. **Submit a formal review verdict**
-   - Complete your review by submitting an approval, request-changes, or comment-only verdict on the PR.
+**Goal:** Navigate a PR diff using screen reader-friendly tools and post 2-3 specific, constructive inline comments.
+
+**Where you are working:** GitHub.com (Files changed tab of a PR) or VS Code with the GitHub Pull Requests extension.
+
+**Estimated time:** 15-20 minutes.
+
+1. Open the `learning-room` repository on GitHub.com and navigate to the **Pull requests** tab.
+2. Find a classmate's open PR (from Chapter 6, 7, or 11). Open it.
+3. Activate the **Files changed** tab. This shows the diff - lines added in green, lines removed in red.
+4. Navigate the diff:
+   - **On GitHub.com:** Use heading navigation to jump between files (`H` in NVDA). Each file header is a heading. Within a file, use arrow keys to move line by line.
+   - **In VS Code:** Press `F7` to open the Accessible Diff Viewer (see Chapter 12). Use `F7`/`Shift+F7` to move between changes.
+5. Read through the changes carefully. Look for:
+   - Typos or grammar issues
+   - Unclear headings or link text
+   - Missing steps in instructions
+   - Accessibility concerns (missing alt text, unclear structure)
+   - Things the author did well (note these too)
+6. To leave an inline comment on GitHub.com: activate the `+` button that appears to the left of a line number when you hover or Tab to it. (Screen reader users: this button may be announced as "Add a comment to this line.") Type your comment in the text box that opens.
+7. Post 2-3 inline comments. Each comment should be:
+   - **Specific:** reference the exact line or phrase
+   - **Constructive:** suggest an improvement or explain why something works well
+   - **Kind:** frame suggestions as questions or "consider" statements
+8. Examples of good inline comments:
+   - "Line 12: 'Click here' should be more descriptive. Consider: 'Open the notification settings page'"
+   - "Nice clear heading structure - the reader can scan this section quickly."
+   - "Step 3 says 'do the thing' - could you add which menu or keyboard shortcut to use?"
+
+**Screen reader tip:** On GitHub.com, the Files Changed tab uses a table-like layout. Each row is a line of the diff. The `+` button for commenting may not be visible until you Tab through the row controls. If you cannot find it, use the "Review changes" button at the top to add a general comment instead.
+
+**You are done when:** You have posted 2-3 inline comments on a classmate's PR.
+
+### Challenge 14.2 Step-by-Step: Submit a Formal Review Verdict
+
+**Goal:** Complete your review by selecting a verdict that tells the author what action to take next.
+
+**Where you are working:** GitHub.com (the same PR you reviewed in 14.1).
+
+1. After posting your inline comments, scroll to the top of the **Files changed** tab.
+2. Activate the **Review changes** button (at the top-right of the files changed area, or use heading navigation).
+3. A dropdown opens with three options:
+   - **Comment** - general feedback, no explicit approval or rejection
+   - **Approve** - you think the PR is ready to merge
+   - **Request changes** - you found something that should be fixed before merging
+4. Choose the verdict that matches your review:
+   - If the PR has clear documentation with only minor suggestions, choose **Approve**.
+   - If you found issues that would confuse readers, choose **Request changes** and explain what needs fixing in the summary.
+   - If you are unsure, choose **Comment** - this is always a safe option.
+5. Write a brief summary in the review body (1-2 sentences). Example: "Clear improvement to the shortcut table. Two minor suggestions for link text clarity."
+6. Activate **Submit review**.
+
+**You are done when:** Your review verdict appears on the PR's conversation tab as a green (approved), red (changes requested), or gray (comment) review badge.
+
+### Completing Chapter 14: Submit Your Evidence
+
+Open your **assigned Chapter 14 challenge issue** and post a completion comment:
+
+```text
+Chapter 14 completed:
+- PR reviewed: #[PR number]
+- Inline comments posted: [number, e.g., 3]
+- Review verdict: [Approve / Request Changes / Comment]
+- One thing I learned from reviewing: [one sentence]
+```
+
+Close your Chapter 14 challenge issues when done.
 
 ### Expected Outcomes
 
 - Student can navigate PR diffs with a screen reader.
-- Student can post inline comments on specific lines.
-- Student can write constructive feedback that helps the author improve.
+- Student can post inline comments on specific lines of a diff.
+- Student can write constructive, specific feedback that helps the author improve.
+- Student can submit a formal review verdict.
 
 ### If You Get Stuck
 
-1. If Files Changed tab won't open, reload the PR page and retry.
-2. If inline comment button is hard to find, use the file tree to jump between files (`Press 3` in NVDA/JAWS).
-3. If you're unsure what to comment on, focus on clarity: heading structure, link text, missing steps, or typos.
-4. If submitting the review fails, check that you're not in draft mode and have write access to the repo.
-5. Ask facilitator to help you navigate one diff and model one constructive comment.
+1. Files Changed tab will not open? Reload the PR page and retry. Make sure you are on the PR page, not the issue page.
+2. Cannot find the inline comment button? Tab through the line controls in the diff. The button may be announced as "Add a comment" or have a `+` label. If you cannot find it, use the "Review changes" button at the top to add a general comment instead.
+3. Not sure what to comment on? Focus on clarity: is every heading descriptive? Is every link meaningful? Are steps complete? Are keyboard shortcuts correct?
+4. Review verdict button not working? Make sure you have at least one comment or have written summary text. Try reloading the page.
+5. Submitting the review fails? Check that you are not in draft mode and have at least read access to the repo.
+6. Ask facilitator to model one inline comment and one verdict submission.
+
+> **Continue learning:** The GitHub Skills courses [Review Pull Requests](https://github.com/skills/review-pull-requests) and [Code Review with GitHub Copilot](https://github.com/skills/copilot-codereview) cover review workflows and AI-assisted code review. See [Appendix Z](appendix-z-github-skills-catalog.md) for the full catalog.
 
 ### Learning Moment
 
-Constructive review is a gift. Specific, kind feedback helps authors improve and builds trust in the community.
+Constructive review is a gift. Specific, kind feedback helps authors improve and builds trust in the community. Every comment you write is practice for the professional code review you will do on real projects.
+
+### Learning Pattern Used in This Chapter
+
+1. Read the full diff before commenting (understand the author's intent first).
+2. Find specific items to comment on (lines, phrases, missing steps).
+3. Write comments that help, not just criticize (suggest improvements, note what works).
+4. Choose a verdict that matches the substance of your feedback.
+5. Summarize your overall impression in 1-2 sentences.
 
 
 ## Prerequisites Checklist
 
 ### Before starting this chapter, verify you have completed
 
-- [ ] Chapter 5: [Working with Pull Requests](05-working-with-pull-requests.md) - Understand PR structure, diffs, and comment workflows
+- [ ] Chapter 6: [Working with Pull Requests](06-working-with-pull-requests.md) - Understand PR structure, diffs, and comment workflows
 - [ ] Chapter 13: [GitHub Copilot](13-github-copilot.md) - VS Code installed and configured
 - [ ] Screen Reader Setup - NVDA, JAWS, or VoiceOver installed and ready to use
 - [ ] Access to at least one pull request to review (your own fork or a practice repo)
@@ -69,6 +145,20 @@ You can review pull requests in two places - each with different strengths:
 | VS Code | Deep reviews, large diffs, local context | Accessible Diff Viewer (`F7`) |
 
 Both environments give you full keyboard and screen reader access. Your choice depends on context, not accessibility.
+
+### About Learning Cards in This Chapter
+
+Each review step includes expandable learning cards for different interaction styles. Open the one that matches how you work:
+
+The following table describes each learning card type and who it is for.
+
+| Card | Who it is for |
+| --- | --- |
+| **Visual / mouse users** | Sighted users navigating with a mouse or trackpad |
+| **Low vision users** | Users working with zoom (200%+), magnification, high contrast themes, or large cursors |
+| **Screen reader users (NVDA / JAWS)** | Windows users navigating with NVDA or JAWS |
+| **Screen reader users (VoiceOver)** | macOS users navigating with VoiceOver |
+| **CLI (gh)** | Terminal review commands - predictable text output |
 
 <details>
 <summary>GitHub CLI (gh) alternative - review from your terminal</summary>
@@ -117,6 +207,17 @@ From any pull request page:
 <summary>Visual / mouse users</summary>
 
 Click the **Files changed** tab at the top of the PR page. The tab label shows the number of changed files (e.g., "Files changed 4").
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+1. The PR tabs (Conversation, Commits, Checks, Files changed) are across the top of the PR page. At high zoom they may wrap to multiple lines.
+2. The **Files changed** tab includes a badge with the number of changed files. This badge uses text (not colour alone) so it is visible in all themes.
+3. After clicking Files changed, the diff page loads. At high zoom, the file tree panel on the left may collapse automatically. Click the **file tree toggle** (a small panel icon) or press `T` to toggle it back.
+4. Added lines use a green background; removed lines use red. In high contrast browser settings (Windows: Settings > Accessibility > Contrast themes), these colours map to strong border indicators.
+5. Use `Ctrl++` to zoom the browser if the diff text is too small, and `Ctrl+-` to zoom out.
 
 </details>
 
@@ -186,6 +287,15 @@ VO+Space on a file to scroll its diff into view
 - Which areas of the codebase are affected?
 - Are there unexpected files (generated files, lock files, configuration changes)?
 
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+1. The file tree shows each filename with a colour-coded bar indicating lines added (green) and removed (red). In high contrast mode, these bars may be less visible - the `+N / -N` text badge next to each file is the reliable indicator.
+2. At high zoom, long file paths truncate. Hover over a truncated name to see the full path in a tooltip.
+3. If the file tree panel is too narrow at high zoom, drag its right edge to widen it, or toggle it off and use heading navigation (`H` key) to move between file diffs.
+
+</details>
+
 
 ### Step 3: Navigate Between File Diffs
 
@@ -236,6 +346,17 @@ Each file's diff is a table. Every row is one line of code.
 - **Red highlighted lines** (with a `-`) = lines removed
 - **Plain/white lines** = unchanged context
 - Use `Ctrl+F` to search within the page for specific text in the diff
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+1. **Colour is not the only indicator.** Every added line has a `+` character in the gutter; every removed line has a `-`. These text characters are reliable regardless of colour settings.
+2. At high zoom, long lines of code wrap. The `+`/`-` gutter character stays at the beginning of the first line, so look left to determine the change type.
+3. Use `Ctrl+F` (browser find) to search for specific text across the entire diff page.
+4. If the diff is split view (side by side), it may be very wide at high zoom. Switch to **unified diff** mode: click the gear icon in the Files Changed toolbar and select "Unified" - this shows old and new in a single column.
+5. High contrast themes in Windows (Settings > Accessibility > Contrast themes) make the `+`/`-` lines use bold border patterns instead of subtle colour shading.
 
 </details>
 
@@ -522,6 +643,76 @@ If you have the GitHub Pull Requests extension:
 3. Navigate to any file in the tree and press `Enter` to open its diff view
 
 Without the extension, any `git diff` operation also opens the diff editor.
+
+### Learning Cards: VS Code Code Review
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+VS Code's diff editor works well at high zoom:
+
+1. **Split view vs. inline:** By default, VS Code shows diffs in a split (side-by-side) view. At high zoom this can be very cramped. Switch to inline mode: `Ctrl+Shift+P` then type "Toggle Inline View" in any diff editor. Inline mode shows old and new code in a single column.
+2. **Colour indicators:** Added lines have a green gutter bar; removed lines have a red gutter bar. In high contrast themes, these use heavy solid borders that are visible even at extreme zoom levels.
+3. **Change navigation:** Press `F7` to jump to the next change and `Shift+F7` for the previous. Each change is highlighted with a visible focus box that moves with your position - much easier than scrolling at high zoom.
+4. **Minimap in diff view:** The minimap (right edge) shows an overview of changes as coloured blocks. At high zoom the minimap may be too small to be useful - disable it via Settings if it adds visual noise.
+5. **Font size for diffs:** Diff editors use your configured editor font size (`editor.fontSize`). Increase this in Settings (`Ctrl+,`) if the diff text is too small at your zoom level.
+6. **Comment highlight:** When you add a comment through the GitHub PR extension, the commented line gets a distinct background. In high contrast themes this is a solid colour band.
+
+</details>
+
+<details>
+<summary>Screen reader users (NVDA / JAWS on Windows)</summary>
+
+#### Opening the PR for review
+
+1. Press `Ctrl+Shift+P`, type "GitHub Pull Requests: View Pull Request"
+2. The PR tree appears in the sidebar - navigate with `Down Arrow`
+3. Each changed file is announced with its name and change summary
+4. Press `Enter` on a file to open its diff editor
+5. The diff editor opens with the standard VS Code diff layout
+
+#### Using the Accessible Diff Viewer
+
+1. In the diff editor, press `F7` to open the Accessible Diff Viewer
+2. NVDA announces: "Changed lines X to Y in filename, Change 1 of N"
+3. The viewer shows each change with "Removed:" and "Added:" labels
+4. Press `F7` to move to the next change, `Shift+F7` for previous
+5. Press `Escape` when done to close the viewer
+
+#### Placing a comment
+
+1. Navigate to the line you want to comment on in the diff
+2. Press `Ctrl+Shift+P`, type "GitHub Pull Requests: Add Comment"
+3. A text area opens below the line - NVDA announces the input focus
+4. Type your comment
+5. Press `Tab` to the Submit button, then `Enter`
+
+</details>
+
+<details>
+<summary>Screen reader users (VoiceOver on macOS)</summary>
+
+#### Opening the PR
+
+1. Press `Cmd+Shift+P`, type "GitHub Pull Requests: View Pull Request"
+2. Navigate the PR tree with `VO+Down Arrow`
+3. Press `Return` on a file to open its diff
+
+#### Accessible Diff Viewer
+
+1. Press `F7` in the diff editor
+2. VoiceOver announces each change with clear "Removed" and "Added" labels
+3. Navigate with `F7`/`Shift+F7`
+4. Press `Escape` to close
+
+#### Comment placement
+
+1. Press `Cmd+Shift+P`, type "GitHub Pull Requests: Add Comment"
+2. `VO+Shift+Down Arrow` to interact with the comment text area
+3. Type your comment
+4. `VO+Shift+Up Arrow` to stop interacting, then `Tab` to Submit
+
+</details>
 
 ### Using the Accessible Diff Viewer (`F7`)
 
@@ -1509,4 +1700,4 @@ Your manual skills + agent efficiency = **leverage.**
 
 *Next: [Issue Templates](15-issue-templates.md)*
 *Back: [GitHub Copilot](13-github-copilot.md)*
-*Related: [Screen Reader Cheat Sheet](appendix-b-screen-reader-cheatsheet.md) | [Merge Conflicts](06-merge-conflicts.md) | [Git & Source Control in VS Code](11-git-source-control.md)*
+*Related: [Screen Reader Cheat Sheet](appendix-b-screen-reader-cheatsheet.md) | [Merge Conflicts](07-merge-conflicts.md) | [Git & Source Control in VS Code](11-git-source-control.md)*

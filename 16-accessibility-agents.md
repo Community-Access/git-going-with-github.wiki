@@ -32,7 +32,7 @@ Every agent automates a skill you should already know by hand. Before using any 
 
 | Agent Category | You Must Have Done First | Reference |
 | ----------------  | --------------------------  | ----------  |
-| GitHub Workflow agents (`@daily-briefing`, `@issue-tracker`, `@pr-review`, `@analytics`) | Navigated repositories, filed issues, reviewed PRs, explored Insights | [Ch 2](02-navigating-repositories.md), [Ch 4](04-working-with-issues.md), [Ch 5](05-working-with-pull-requests.md) |
+| GitHub Workflow agents (`@daily-briefing`, `@issue-tracker`, `@pr-review`, `@analytics`) | Navigated repositories, filed issues, reviewed PRs, explored Insights | [Ch 2](02-navigating-repositories.md), [Ch 4](04-working-with-issues.md), [Ch 6](06-working-with-pull-requests.md) |
 | Accessibility monitoring (`@insiders-a11y-tracker`) | Filed an accessibility bug, applied WCAG labels, checked heading hierarchy | [Ch 4](04-working-with-issues.md), [Ch 15](15-issue-templates.md) |
 | Template creation (`@template-builder`) | Designed a template manually, tested field types | [Ch 15](15-issue-templates.md#7-building-an-accessibility-bug-report-template) |
 | Web accessibility auditing (`@web-accessibility-wizard`, `@contrast-master`, `@keyboard-navigator`, etc.) | Understand WCAG success criteria, tested pages with a screen reader | [Appendix C](appendix-c-accessibility-standards.md) |
@@ -49,88 +49,168 @@ Chapter 16 is the **agent exploration and hands-on validation chapter** - where 
 
 - **Challenge count:** 3 guided + 1-2 optional contribution challenges
 - **Automation check:** none (agent output requires human judgment before use)
-- **Evidence:** Slack/Discord message or facilitator chat showing agent output and your evaluation of it
-- **Pattern:** explore → validate → improve → optionally contribute
+- **Evidence:** issue comment showing agent output and your evaluation of it
+- **Pattern:** explore, validate, read internals, optionally contribute
 - **Key principle:** Skill First, Agent Second - **every agent requires manual prerequisite skills**
 
-### Chapter 16 Guided Challenges (No Bot Validation - Skill-First Focus)
+### Chapter 16 Challenge Set
 
-For this workshop, Chapter 16 focuses on agent exploration and validation:
+1. **Agent Discovery Mapping** - identify 3-5 agents that match skills you already have from Day 1.
+2. **Agent Skill Validation** - run one agent and evaluate its output against your manual experience.
+3. **Agent Instructions Deep Dive** - read one agent's source file and assess what it can and cannot do.
+4. **Improve an Existing Agent** (optional hackathon) - find a gap in an agent's instructions and fix it via PR.
+5. **Propose a New Agent** (optional hackathon) - file an issue proposing an agent for an uncovered workflow.
+
+### Challenge 16.1 Step-by-Step: Agent Discovery Mapping
+
+**Goal:** Map your Day 1 manual skills to specific agents in the ecosystem so you know which agents you are ready to use.
+
+**Where you are working:** GitHub.com - the `accessibility-agents` repository and your assigned Chapter 16 challenge issue.
+
+**Estimated time:** 20 minutes.
 
 If 55 agents feels too broad, start with this beginner sequence:
+- `@daily-briefing` (maps to repository and issue awareness from Chapters 2-4)
+- `@issue-tracker` (maps to Chapter 4 issue workflow)
+- `@pr-review` (maps to Chapter 6 and Chapter 14 review workflow)
 
-1. `@daily-briefing` (maps to repository and issue awareness)
-2. `@issue-tracker` (maps to Chapter 4 issue workflow)
-3. `@pr-review` (maps to Chapter 5 and Chapter 14 review workflow)
+1. Fork the `accessibility-agents` repository on GitHub.com.
+2. Open the repository and navigate to Section 3 of the README (or this chapter's Section 3 below) to see the full list of 55 agents organized by team.
+3. Read through the agent names and descriptions. For each one, ask yourself: "Have I done this task manually during the workshop?"
+4. Identify 3-5 agents that match workflows you already practiced:
+   - Example: You filed issues manually (Ch 4) - you can use `@issue-tracker`
+   - Example: You reviewed a PR with diffs (Ch 6/14) - you can use `@pr-review`
+   - Example: You checked colors for contrast - you can use `@contrast-master`
+5. Open your **assigned Chapter 16.1 challenge issue**.
+6. Post a discovery mapping comment using this format:
 
-Use the discovery framework for each agent you pick:
-- Skill you already have
-- Matching agent
-- One safe first prompt
+```text
+Chapter 16.1 - Agent Discovery Mapping:
 
-1. **Agent Discovery Mapping** (20 min)
-   - Fork the `accessibility-agents` repository
-   - Read the list of 55 agents in the ecosystem (Section 3)
-   - Identify 3-5 agents that match workflows you already do by hand from Day 1:
-     - Example: You filed issues manually → you can use `@issue-tracker`
-     - Example: You reviewed a PR with diffs → you can use `@pr-review`  
-     - Example: You checked colors for contrast → you can use `@contrast-master`
-   - For each agent, write a one-sentence answer: *"I am ready for this agent because I have already [skill]"*
-   - Screenshot/paste in an issue comment on accessibility-agents repo (use `#16-agent-discovery` label)
+Agent 1: @[agent-name]
+I am ready because I have already: [specific skill from Day 1]
 
-2. **Agent Skill Validation** (30 min)
-   - Clone your fork of `accessibility-agents` to VS Code
-   - Open Copilot Chat (`Ctrl+Shift+I`)
-   - Choose one agent from your discovery list (suggest starting with `@daily-briefing` or `@issue-tracker`)
-   - Run it once with a simple prompt (e.g., `@daily-briefing morning briefing` or `@issue-tracker find open issues labeled good-first-issue in accessibility-agents`)
-   - Read the agent's output carefully
-   - In a new issue comment, answer these three evaluation questions:
-     - What did the agent output? (2-3 sentences)
-     - Does this output match what you expected based on manual experience?
-     - Did the agent miss anything important that you (as a human) would catch?
-   - Use `#16-agent-validation` label
+Agent 2: @[agent-name]
+I am ready because I have already: [specific skill from Day 1]
 
-3. **Agent Instructions Deep Dive** (15 min)
-   - Open one `.agent.md` or `.prompt.md` file from the repository
-   - Read the agent's system instructions and tool permissions
-   - Answer: *What is this agent trying to do, and what tools does it have access to?*
-   - Answer: *Could this agent make a mistake?* If so, what kind?
-   - Post your answers in an issue comment with `#16-agent-internals` label
+Agent 3: @[agent-name]
+I am ready because I have already: [specific skill from Day 1]
+```
 
-### Optional Contribution Challenges (For Day 2 Hackathon)
+**You are done when:** Your discovery mapping comment is posted with at least 3 agent-to-skill matches.
 
-4. **Improve an Existing Agent** (45 min - hackathon activity)
-   - Find an agent whose instructions have a gap (use Section 6 suggestions or file an issue)
-   - Fork the repo, edit the agent's `.agent.md` file
-   - Get a facilitator review
-   - Open a PR with your improvement
-   - **Evidence:** Your merged PR
+### Challenge 16.2 Step-by-Step: Agent Skill Validation
 
-5. **Propose a New Agent** (60 min - hackathon activity)
-   - Identify a workflow that is not yet covered by any of the 55 agents
-   - File an issue describing what the agent should do and why it matters
-   - Include 3 example prompts people would use
-   - **Evidence:** Your issue with facilitator/maintainer discussion
+**Goal:** Run one agent, read its output, and evaluate whether it matches your manual experience.
+
+**Where you are working:** VS Code with the `accessibility-agents` repository cloned and Copilot Chat open.
+
+**Estimated time:** 30 minutes.
+
+1. Clone your fork of `accessibility-agents` to VS Code (or open it in github.dev).
+2. Open Copilot Chat: `Ctrl+Shift+I` (Mac: `Cmd+Shift+I`).
+3. Choose one agent from your discovery list. If unsure, start with `@daily-briefing` or `@issue-tracker`.
+4. Run it with a simple prompt. Examples:
+   - `@daily-briefing morning briefing`
+   - `@issue-tracker find open issues labeled good-first-issue in accessibility-agents`
+   - `@pr-review show open PRs in accessibility-agents`
+5. Read the agent's output carefully. Take a moment to think about what you expected.
+6. Open your **assigned Chapter 16.2 challenge issue** and post an evaluation comment:
+
+```text
+Chapter 16.2 - Agent Validation:
+
+Agent used: @[agent-name]
+Prompt: [exact prompt you used]
+
+What did the agent output? (2-3 sentences)
+[your answer]
+
+Does this match what you expected from manual experience?
+[your answer]
+
+Did the agent miss anything important that you would catch?
+[your answer]
+```
+
+**You are done when:** Your evaluation comment is posted with all three questions answered.
+
+### Challenge 16.3 Step-by-Step: Agent Instructions Deep Dive
+
+**Goal:** Read one agent's source file to understand what instructions it follows, what tools it can use, and what mistakes it could make.
+
+**Where you are working:** VS Code or GitHub.com - reading files in the `accessibility-agents` repository.
+
+**Estimated time:** 15 minutes.
+
+1. In the `accessibility-agents` repository, navigate to the `.github/` folder (or wherever agent definition files are stored).
+2. Open one `.agent.md` or `.prompt.md` file for an agent you used or are curious about.
+3. Read the file and identify:
+   - What is this agent trying to do? (its purpose)
+   - What tools does it have access to? (tool permissions)
+   - What constraints or guardrails are in the instructions?
+4. Think critically: could this agent make a mistake? What kind?
+5. Open your **assigned Chapter 16.3 challenge issue** and post your analysis:
+
+```text
+Chapter 16.3 - Agent Internals:
+
+Agent file: [filename]
+Purpose: [one sentence]
+Tools available: [list]
+Guardrails: [what constraints are in the instructions]
+Could it make a mistake? [your answer and what kind]
+```
+
+**You are done when:** Your analysis comment is posted.
+
+### Optional Challenges 16.4-16.5 (Hackathon)
+
+**Challenge 16.4: Improve an Existing Agent** (45 min)
+- Find an agent whose instructions have a gap (use Section 6 suggestions or file an issue).
+- Fork the repo, edit the agent's `.agent.md` file.
+- Get a facilitator review.
+- Open a PR with your improvement.
+- Evidence: your merged PR.
+
+**Challenge 16.5: Propose a New Agent** (60 min)
+- Identify a workflow not yet covered by any of the 55 agents.
+- File an issue describing what the agent should do and why it matters.
+- Include 3 example prompts people would use.
+- Evidence: your issue with facilitator/maintainer discussion.
+
+### Completing Chapter 16: Submit Your Evidence
+
+Your evidence is the individual challenge issue comments (16.1, 16.2, 16.3). Close each challenge issue as you complete it. For optional challenges, your PR or proposal issue is the evidence.
 
 ### Expected Outcomes
 
-- Student can map personal Day 1 skills to specific accessible agents in the ecosystem
-- Student understands the **Skill First, Agent Second** principle and can articulate why agent output requires human judgment
-- Student can read agent instructions and evaluate what an agent can and cannot do
-- Student has used at least one agent and verified it against manual skills
-- (Optional) Student has contributed to the accessibility-agents ecosystem with a bug fix, improvement, or feature proposal
+- Student can map personal Day 1 skills to specific agents in the ecosystem.
+- Student understands the **Skill First, Agent Second** principle and can articulate why agent output requires human judgment.
+- Student can read agent instructions and evaluate what an agent can and cannot do.
+- Student has used at least one agent and verified it against manual skills.
+- (Optional) Student has contributed to the accessibility-agents ecosystem with a fix, improvement, or proposal.
 
 ### If You Get Stuck
 
-1. **I can't find an agent that matches my skills** → Start with `@daily-briefing` or `@issue-tracker` - those build directly on Chapter 2-5 material. If you haven't done those manual steps yet, go back to those chapters first.
-2. **The agent output doesn't make sense** → That is the right response. Paste the output in an issue comment along with your confusion. That is valuable feedback. The agent may need better instructions or guardrails.
-3. **I can't access the agents in Copilot Chat** → Verify: Is Copilot Chat extension installed (not just Copilot)? Are you signed in to GitHub in VS Code? Does `.github/agents/` folder exist in your cloned repository? Run `ls -la .github/agents/` to confirm.
-4. **The repository won't clone** → Use the terminal: `git clone https://github.com/[your-username]/accessibility-agents.git` then `cd accessibility-agents && code .`
-5. **Ask facilitator:** Show them what agent you wanted to run, what output you got, and what you expected. They can verify the agent is set up correctly.
+1. Cannot find an agent that matches your skills? Start with `@daily-briefing` or `@issue-tracker` - those build directly on Chapter 2-5 material. If you have not done those manual steps yet, go back to those chapters first.
+2. Agent output does not make sense? That is the right response. Paste the output in an issue comment along with your confusion. That is valuable feedback - the agent may need better instructions or guardrails.
+3. Cannot access the agents in Copilot Chat? Verify: Is Copilot Chat extension installed (not just base Copilot)? Are you signed in to GitHub in VS Code? Does `.github/agents/` folder exist in your cloned repository?
+4. Repository will not clone? Use the terminal: `git clone https://github.com/[your-username]/accessibility-agents.git` then open the folder in VS Code.
+5. Ask facilitator to show them what agent you wanted to run, what output you got, and what you expected.
+
+> **Continue learning:** The GitHub Skills courses [Build Applications with Copilot Agent Mode](https://github.com/skills/build-with-copilot-agent-mode) and [Expand Your Team with Copilot](https://github.com/skills/expand-your-team-with-copilot) explore agent-powered development workflows. See [Appendix Z](appendix-z-github-skills-catalog.md) for the full catalog.
 
 ### Learning Moment
 
 The 55 agents exist because someone did the manual work first, then automated the repetitive parts. As you explore agents, you are not just learning tools - you are learning what automation looks like when it is built on real expertise and real constraints. That is the foundation for contributing back: you already know the limits of automation because you have done the work by hand.
+
+### Learning Pattern Used in This Chapter
+
+1. Map your existing skills to available tools (discovery before action).
+2. Run one tool and evaluate its output critically (trust but verify).
+3. Read the source to understand capabilities and limits (internals matter).
+4. Contribute improvements based on your evaluation (close the feedback loop).
 
 
 ## Capstone: Share Your Feedback (The Most Important Task!)
@@ -606,7 +686,7 @@ Many agents do both - they explain what they found (informational) and optionall
 
 **File:** `.github/agents/daily-briefing.agent.md`
 
-**Before you run this agent:** You should have manually navigated a repository's Issues tab, read your GitHub Notifications page, understood what a pull request waiting for review looks like, and know the difference between subscribed and participating notifications. If those steps are not familiar yet, return to [Navigating Repositories](02-navigating-repositories.md) and [Notifications](09-notifications.md) first.
+**Before you run this agent:** You should have manually navigated a repository's Issues tab, read your GitHub Notifications page, understood what a pull request waiting for review looks like, and know the difference between subscribed and participating notifications. If those steps are not familiar yet, return to [Navigating Repositories](02-navigating-repositories.md) and [Notifications](10-notifications.md) first.
 The briefing output only makes sense when you already know what each section of it is describing.
 
 #### What it does
@@ -659,7 +739,7 @@ Sweeps every repository you have access to and builds a prioritized dashboard:
 **File:** `.github/agents/issue-tracker.agent.md`
 
 **Before you run this agent:** You should have filed at least one issue using the full manual process - writing a title, description, and reproduction steps; applying labels and a milestone; and reading at least five existing issues to understand what a well-formed issue looks like. If you have not done this, the agent's priority scores and draft replies will mean nothing to you.
-Return to [Working with Issues](04-working-with-issues.md) and [Labels, Milestones & Projects](08-labels-milestones-projects.md) first.
+Return to [Working with Issues](04-working-with-issues.md) and [Labels, Milestones & Projects](09-labels-milestones-projects.md) first.
 
 #### What it does
 
@@ -682,7 +762,7 @@ Finds, prioritizes, and helps you manage issues across all your repositories:
 @issue-tracker draft a reply to issue #15 acknowledging it and asking for more context
 ```
 
-**Important:** The agent can draft a reply. You review the tone against the [Culture & Etiquette guide](07-culture-etiquette.md) before posting. Your name goes on it.
+**Important:** The agent can draft a reply. You review the tone against the [Culture & Etiquette guide](08-culture-etiquette.md) before posting. Your name goes on it.
 
 #### Output example
 
@@ -720,7 +800,7 @@ This will help us diagnose the issue faster.
 **File:** `.github/agents/pr-review.agent.md`
 
 **Before you run this agent:** You should have manually reviewed at least one pull request diff in the GitHub browser interface - navigating the Files Changed tab with your screen reader, reading added and removed lines, leaving at least one inline comment, and submitting a review. The agent generates a review document; you need to know what a good review looks like in order to edit, improve, and take ownership of what it produces.
-Return to [Working with Pull Requests](05-working-with-pull-requests.md) if this is not yet familiar.
+Return to [Working with Pull Requests](06-working-with-pull-requests.md) if this is not yet familiar.
 
 #### What it does
 
@@ -2158,4 +2238,4 @@ Run this command? (Y/n)
 
 *Back: [Issue Templates](15-issue-templates.md)*  
 *Reference: [Appendix V: Accessibility Agents Reference](appendix-v-accessibility-agents-reference.md)*  
-*Related: [Culture & Etiquette](07-culture-etiquette.md) | [Working with Issues](04-working-with-issues.md) | [Appendix M: VS Code Accessibility Reference](appendix-m-vscode-accessibility-reference.md)*
+*Related: [Culture & Etiquette](08-culture-etiquette.md) | [Working with Issues](04-working-with-issues.md) | [Appendix M: VS Code Accessibility Reference](appendix-m-vscode-accessibility-reference.md)*

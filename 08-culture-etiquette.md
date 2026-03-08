@@ -7,43 +7,75 @@
 > Technical skills get your code into a project. Communication skills keep you welcomed in the community. This guide covers the human side of open source.
 
 
-## Workshop Recommendation (Chapter 7)
+## Workshop Recommendation (Chapter 8)
 
-Chapter 7 is a **communication and culture chapter**.
+Chapter 8 is a **communication and culture chapter**.
 
-- **Challenge count:** no bot-graded challenge
-- **Automation check:** none
-- **Why:** communication quality is important but too subjective for fair automated scoring.
+- **Challenge count:** 1 guided reflection (no bot grading)
+- **Automation check:** none - communication quality is too subjective for fair automated scoring
+- **Evidence:** structured reflection comment on your assigned challenge issue
+- **Pattern:** read, reflect, commit to one behavior
 
-### Optional Guided Reflection (Issue Comment Evidence)
+### Chapter 8 Challenge Set
 
-Students can post one short comment on their assigned issue:
+1. **Guided reflection** - read the chapter, then post a short reflection comment committing to three specific collaboration behaviors.
+
+### Challenge 8.1 Step-by-Step: Guided Reflection
+
+**Goal:** Identify three concrete communication behaviors you will practice during the rest of the workshop.
+
+**Where you are working:** your assigned Chapter 8 challenge issue in the `learning-room` repository on GitHub.com.
+
+1. Read through the chapter content below, paying attention to the sections on GitHub Flow, constructive feedback, and asking for help.
+2. As you read, think about one situation from Day 1 where communication helped (or could have helped) you.
+3. Open your **assigned Chapter 8 challenge issue** (the one titled "Chapter 8.1: Guided Reflection (@yourname)").
+4. Scroll to the comment box at the bottom of the issue.
+5. Post a reflection comment using this format:
 
 ```text
-Chapter 7 reflection:
+Chapter 8 reflection:
 - One respectful review habit I will use:
 - One way I will ask for help clearly:
 - One way I will respond to feedback constructively:
 ```
 
-This keeps learning visible without creating a pass/fail pressure point.
+6. For each prompt, write one specific, actionable sentence - not a vague goal. Examples:
+   - Good: "I will start review comments with what the author did well before suggesting changes."
+   - Vague: "I will be nice."
+   - Good: "I will include the exact step where I got stuck and what I already tried."
+   - Vague: "I will ask good questions."
+7. Activate the **Comment** button (or press `Ctrl+Enter`).
+
+**You are done when:** Your reflection comment appears on the issue with three specific, actionable behaviors.
+
+### Completing Chapter 8: Submit Your Evidence
+
+The reflection comment itself is your evidence. No additional steps are needed. The facilitator reviews your comment for specificity. Close your Chapter 8 challenge issue when done.
 
 ### Expected Outcomes
 
-- Student can name respectful collaboration behaviors.
-- Student can prepare a constructive feedback style before review work.
+- Student can name specific, actionable respectful collaboration behaviors.
+- Student can prepare a constructive feedback style before review work in later chapters.
 - Student feels safer asking for help in public threads.
 
 ### If You Get Stuck
 
-1. Use one simple sentence per prompt.
-2. Focus on one real behavior you can do today.
-3. If writing feels hard, draft bullet points first, then post.
-4. Ask facilitator for one example response and adapt it.
+1. Use one simple sentence per prompt - do not overthink it.
+2. Focus on one real behavior you can start doing today, not an abstract principle.
+3. If writing feels hard, draft bullet points first in a text editor, then paste into the comment.
+4. Look at the "Giving Feedback" and "Asking for Help" sections in this chapter for concrete examples.
+5. Ask facilitator for one example response and adapt it to your own words.
 
 ### Learning Moment
 
-Technical quality and communication quality work together. Respectful, clear communication helps good code get merged faster.
+Technical quality and communication quality work together. Respectful, clear communication helps good code get merged faster. The behaviors you commit to here will directly improve your PR reviews in Chapters 12 and 14.
+
+### Learning Pattern Used in This Chapter
+
+1. Read and absorb community norms (not just rules, but reasons).
+2. Reflect on personal experience (what worked, what was hard).
+3. Commit to specific behaviors in writing (public accountability).
+4. Apply those behaviors in upcoming chapters (reviews, comments, PRs).
 
 
 ## GitHub Flow - The Standard Contribution Workflow
@@ -54,28 +86,28 @@ Before diving into communication norms, it helps to understand the workflow that
 
 ```text
 1. Create a branch
-   +- Branch off main with a descriptive name
+   └─ Branch off main with a descriptive name
       (e.g., fix/missing-alt-text, docs/update-contributing-guide)
 
 2. Make your changes and commit
-   +- Work in small, logical commits with clear messages
+   └─ Work in small, logical commits with clear messages
       Each commit should represent one coherent, complete change
 
 3. Open a Pull Request
-   +- Share your work early - even as a Draft PR
+   └─ Share your work early - even as a Draft PR
       Describe what you changed, why, and how to test it
       Link to the related issue (Closes #42)
 
 4. Discuss and review
-   +- Reviewers leave feedback → you refine your work
+   └─ Reviewers leave feedback → you refine your work
       This is collaborative, not adversarial
 
 5. Pass status checks
-   +- Automated tests and linting must pass
+   └─ Automated tests and linting must pass
       The project's quality gates exist to protect everyone
 
 6. Merge
-   +- A maintainer merges your PR into main
+   └─ A maintainer merges your PR into main
       The linked issue closes automatically
       Your contribution is now part of the project
 ```
@@ -89,7 +121,56 @@ Before diving into communication norms, it helps to understand the workflow that
 
 ### GitHub Flow vs Git Flow
 
-You may encounter "Git Flow" in older projects or enterprise environments. It uses longer-lived branches (`develop`, `release/`, `hotfix/`) and is more complex. For open source contribution - especially at a hackathon - **GitHub Flow is what you want**. It is what GitHub itself uses and what most modern open source projects follow.
+You may encounter "Git Flow" (sometimes written "GitFlow") in older projects or enterprise environments. This section explains what Git Flow is, how it differs from GitHub Flow, and why this workshop teaches GitHub Flow.
+
+#### What Git Flow Is
+
+Git Flow is a branching model published by Vincent Driessen in 2010. It was designed for teams that ship versioned releases on a schedule (desktop software, mobile apps, embedded systems). It defines five branch types:
+
+The following table describes each Git Flow branch type, its lifetime, and its purpose.
+
+| Branch | Lifetime | Purpose |
+| --- | --- | --- |
+| `main` (or `master`) | Permanent | Always reflects the latest production release. Only receives merges from `release/` or `hotfix/` branches. |
+| `develop` | Permanent | Integration branch where completed features accumulate. Represents the next planned release. |
+| `feature/` | Temporary | Branched from `develop`. One branch per feature. Merged back into `develop` when complete. Deleted after merge. |
+| `release/` | Temporary | Branched from `develop` when enough features are ready. Used for final testing, version bumps, and changelog updates. Merged into both `main` and `develop`, then deleted. |
+| `hotfix/` | Temporary | Branched from `main` to patch a critical production bug. Merged into both `main` and `develop`, then deleted. |
+
+#### How the Git Flow Cycle Works
+
+1. Developers branch `feature/my-feature` off `develop` and work there.
+2. Completed features merge back into `develop` via pull request.
+3. When `develop` has enough features for a release, a `release/1.2.0` branch is created.
+4. The release branch gets final testing, bug fixes, and version number updates.
+5. The release branch merges into `main` (tagged with the version) and back into `develop`.
+6. If a critical bug is found in production, a `hotfix/` branch is created from `main`, fixed, and merged into both `main` and `develop`.
+
+#### How GitHub Flow Differs
+
+The following table compares GitHub Flow and Git Flow across key dimensions.
+
+| Dimension | GitHub Flow | Git Flow |
+| --- | --- | --- |
+| Long-lived branches | `main` only | `main` and `develop` (plus temporary `release/` and `hotfix/`) |
+| Feature work | Branch off `main`, PR back to `main` | Branch off `develop`, PR back to `develop` |
+| Releases | Every merge to `main` is deployable | Explicit `release/` branches with version numbers |
+| Hotfixes | Same as any other PR to `main` | Dedicated `hotfix/` branch merged to both `main` and `develop` |
+| Complexity | Low - one rule: `main` is always deployable | High - multiple branch types with specific merge targets |
+| Best for | Continuous deployment, web apps, open source | Scheduled releases, versioned software, large enterprise teams |
+
+#### When You Might See Git Flow
+
+- **Enterprise products** with quarterly or annual release cycles
+- **Mobile apps** that go through app store review before release
+- **Embedded systems or firmware** where "deploying" means shipping hardware
+- **Legacy projects** that adopted it before continuous deployment became common
+
+#### Why This Workshop Uses GitHub Flow
+
+For open source contribution - especially at a hackathon or when contributing to web-based projects - **GitHub Flow is what you want**. It is what GitHub itself uses and what most modern open source projects follow. The single-branch simplicity means you can focus on your contribution rather than navigating branch logistics.
+
+If you join a project that uses Git Flow, the pull request skills you learn here transfer directly. The difference is which branch you target (usually `develop` instead of `main`) and the additional coordination around release timing.
 
 ### The Unwritten Rule: One Thing Per Branch
 
@@ -640,6 +721,6 @@ Notice: same feedback, completely different experience for the person receiving 
 > *A community's culture is shaped by every message posted in its name - including the ones an agent wrote for you.*
 
 
-*Next: [Labels, Milestones, and Projects](08-labels-milestones-projects.md)*
-*Back: [Merge Conflicts](06-merge-conflicts.md)*
-*Related: [Working with Issues](04-working-with-issues.md) | [Working with Pull Requests](05-working-with-pull-requests.md)*
+*Next: [Labels, Milestones, and Projects](09-labels-milestones-projects.md)*
+*Back: [Merge Conflicts](07-merge-conflicts.md)*
+*Related: [Working with Issues](04-working-with-issues.md) | [Working with Pull Requests](06-working-with-pull-requests.md)*

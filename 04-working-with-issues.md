@@ -6,6 +6,8 @@
 
 > Issues are where open source collaboration begins. This guide covers everything from finding the right issue to file a perfect bug report - all with your keyboard and screen reader.
 >
+> **Official GitHub Accessibility Guide:** GitHub publishes an NVDA-focused guide for working with issues using a screen reader at [Using GitHub Issues with a Screen Reader](https://accessibility.github.com/documentation/guide/issues/). This chapter covers the same material with additional perspectives (VoiceOver, low vision, CLI) and workshop-specific challenges. Use the official guide as a companion reference.
+>
 > **Screen reader note - New Issues Experience:** This guide uses GitHub's improved Issues experience, which provides better ARIA landmark structure and live-region announcements for screen readers. This feature may already be active for your account - it has been broadly rolled out and may no longer appear as a Feature Preview toggle at all.
 >
 > **To verify:** Activate the **User Menu** button (top-right of any GitHub page) → activate **"Feature preview"** → scan the list for **"New Issues Experience"**:
@@ -30,36 +32,129 @@ Chapter 4 is the first **issue-based challenge chapter** with short, confidence-
 
 ### Chapter 4 Challenge Set
 
-1. **Create your first issue**
-  - Create one issue with a clear title and short description.
-2. **Claim a challenge issue**
-  - Comment `I'd like to try this!` on a beginner challenge issue.
-3. **Ask one clarifying question**
-  - Add one question comment on your claimed issue.
+1. **Create your first issue** - file a new issue with a clear title and description.
+2. **Comment and @mention** - leave a comment on a classmate's issue and tag them with an @mention.
+3. **Add a sub-issue** - break a larger issue into smaller, trackable pieces.
+
+> **Branch guidance for Chapter 4:** Chapter 4 focuses on issue skills. You do NOT need to create a branch or edit any files for these challenges. All your work happens in GitHub issue threads. File editing and branches start in Chapter 6.
+>
+> **How completion works:** When you finish all three challenges, post a comment on your assigned Chapter 4 challenge issue with links to the issues you created, commented on, and organized. The facilitator reviews your issue activity directly. No pull request is required for Chapter 4.
+
+### Challenge 4.1 Step-by-Step: Create Your First Issue
+
+**Goal:** File a new issue in the Learning Room repository with a specific title and a meaningful description.
+
+**Where you are working:** the Issues tab of the `learning-room` repository on GitHub.com.
+
+1. Open the `learning-room` repository in your browser.
+2. Navigate to the **Issues** tab (press `G` then `I` to jump there with keyboard shortcuts, or find the "Issues" link in the repository navigation).
+3. Activate the **New issue** button.
+4. If a template picker appears, select **Open a blank issue** (or choose a template if one fits).
+5. In the **Title** field, type a clear, specific title (at least 12 characters). Examples:
+   - "Add missing contributor background paragraph in welcome.md"
+   - "Keyboard shortcuts table has incorrect NVDA modifier key"
+   - "Setup guide link to accessibility settings is broken"
+6. In the **Body** field, write a meaningful description (at least 80 characters). Include:
+   - What the problem is or what content is missing.
+   - Where in the repository the problem exists (file name and section).
+   - What you think the fix should be.
+7. Activate **Submit new issue**.
+8. Copy the issue URL or note the issue number (for example, `#150`). You will reference this later.
+
+**You are done when:** Your new issue appears in the Issues list with your username as the author, a clear title, and a detailed description.
+
+### Challenge 4.2 Step-by-Step: Comment and @Mention
+
+**Goal:** Leave a comment on another student's issue and use an @mention to notify them.
+
+**Where you are working:** the Issues tab of the `learning-room` repository on GitHub.com.
+
+1. Open the **Issues** tab in the `learning-room` repository.
+2. Find an issue created by a classmate (look for issues from Challenge 4.1, or browse recent open issues).
+3. Open the issue by activating its title link.
+4. Read the issue description to understand what they reported.
+5. Scroll to the comment box at the bottom of the issue.
+6. Write a helpful comment that **@mentions the issue author by username**. Examples:
+   - "@classmate I can confirm this - the link in setup-guide.md goes to a 404 page."
+   - "@classmate Good catch! I think the correct shortcut is Insert+F7, not Insert+F5."
+   - "@classmate I'd suggest adding the paragraph right after the 'Who Can Contribute' heading."
+7. Activate the **Comment** button (or press `Ctrl+Enter`).
+
+**Why @mentions matter:** When you type `@username`, GitHub sends that person a notification. This is how real open source teams communicate - you signal who needs to see your message. It also bridges into Chapter 10 (Notifications) where you will configure how you receive these alerts.
+
+**You are done when:** Your comment appears in the thread and includes an @mention (the username renders as a clickable link).
+
+### Challenge 4.3 Step-by-Step: Add a Sub-Issue
+
+**Goal:** Break a larger issue into smaller, trackable pieces using GitHub's sub-issue feature.
+
+**Where you are working:** the issue you created in Challenge 4.1 (or any open issue you have permission to edit).
+
+> **What are sub-issues?** Sub-issues let you decompose a big task into smaller steps, each tracked independently. The parent issue shows a progress bar as sub-issues are completed. This is how teams organize real work - a single "Fix accessibility in welcome.md" issue might have sub-issues for each specific fix.
+
+1. Open the issue you created in Challenge 4.1.
+2. Look for the **Sub-issues** section in the issue sidebar (right side on desktop). If you do not see it, look for an **Add sub-issue** button or the **Create sub-issue** option below the issue description.
+3. Activate **Add sub-issue** and choose **Create new sub-issue**.
+4. Give the sub-issue a clear title that describes one specific piece of the parent issue. For example, if the parent is "Fix accessibility in welcome.md":
+   - Sub-issue: "Add alt text to welcome banner image"
+   - Sub-issue: "Fix heading hierarchy in Getting Started section"
+5. Add a short description and activate **Create**.
+6. The sub-issue now appears nested under the parent issue with a progress indicator.
+
+**You are done when:** Your parent issue shows at least one sub-issue in the Sub-issues section.
+
+### Completing Chapter 4: Submit Your Evidence
+
+When you have finished all three challenges, go to your **assigned Chapter 4 challenge issue** (the one titled "Chapter 4.1: Create Your First Issue (@yourusername)" or similar) and post a comment with your evidence:
+
+```text
+Chapter 4 completed:
+- Challenge 4.1: Created issue #[number]
+- Challenge 4.2: Commented with @mention on issue #[number]
+- Challenge 4.3: Added sub-issue to issue #[number]
+```
+
+Replace `[number]` with the actual issue numbers. Then close your Chapter 4 challenge issues. The facilitator will review your issue activity.
 
 ### Expected Outcomes
 
 - Student can create an issue with a clear title and description.
-- Student can claim a challenge issue in a public thread.
-- Student can ask a useful question before starting implementation.
+- Student can communicate in issue threads using @mentions.
+- Student can organize work by breaking issues into sub-issues.
 
 ### If You Get Stuck
 
-1. Re-open `learning-room/docs/CHALLENGES.md` and pick one beginner issue.
-2. Use the issue search filter: `is:open label:"challenge: beginner"`.
-3. If claim/comment fails, refresh and retry once.
-4. Ask facilitator for a direct issue link and continue.
+1. Can't find a classmate's issue? Filter the Issues tab by `is:open` and look for recent ones.
+2. @mention not working? Make sure you type `@` immediately followed by the username with no space.
+3. Sub-issue option not visible? Ask a facilitator - the feature may need to be enabled for the repository.
+4. Still stuck? Ask a facilitator for a direct issue link.
 
 ### Learning Moment
 
-Issues are not just task lists. They are collaborative spaces where clear communication reduces confusion and prevents rework.
+Issues are collaborative spaces, not just task lists. An @mention tells someone "I need your attention here." Sub-issues turn vague tasks into clear checklists. Both skills are used daily in real open source projects.
 
 ### Learning Pattern Used in This Chapter
 
-1. Start with a small, safe action.
-2. Practice communication in public issue threads.
-3. Leave clear evidence in the issue timeline.
-4. Build momentum for PR work in Chapter 5.
+1. Start with a small, safe action (create an issue).
+2. Practice communication in public issue threads (@mention a peer).
+3. Organize work into smaller pieces (sub-issues).
+4. Leave clear evidence in the issue timeline.
+5. Build momentum for file editing and PR work in Chapter 6.
+
+
+### About Learning Cards in This Chapter
+
+This chapter provides learning cards: expandable blocks that offer perspective-specific guidance for different ways of working. Not every card appears at every step. Open the ones that match how you work.
+
+The following table describes the five learning card types used in this chapter.
+
+| Card | Who it helps | What it covers |
+| --- | --- | --- |
+| Visual / mouse | Sighted users navigating with a mouse or trackpad | Click targets, visual cues, layout orientation |
+| Low vision | Users with magnification, zoom, or high-contrast themes | Zoom-friendly navigation, finding controls at high magnification, high contrast visibility |
+| NVDA / JAWS (Windows) | Screen reader users on Windows | Keystroke sequences, Focus and Browse mode, landmark navigation |
+| VoiceOver (macOS) | Screen reader users on macOS | VO key sequences, rotor usage, interaction model |
+| CLI (gh) | Terminal users on any platform | GitHub CLI commands for issue management |
 
 
 ## Local Git Alternative: Working from Your Clone
@@ -180,12 +275,27 @@ Navigate directly: `https://github.com/[owner]/[repo]/issues`
 [Pagination]                   -- at the bottom
 ```
 
+> **Quick orientation tip:** Press `NVDA+F7` (or `VO+U` on macOS) to open a list of all headings, links, form fields, and buttons on the page. This is often faster than tabbing through many elements and helps you understand the full page structure before diving in. Use `Ctrl+/` (Windows) or `Cmd+/` (Mac) to jump directly to the search field from anywhere on the page.
+
 ### How to read the issue list
 
 <details>
 <summary>Visual / mouse users</summary>
 
 The issues list shows each issue as a row with its title, labels, number, assignee avatars, and comment count. Closed issues show a purple merged/closed badge. Click any issue title to open it. Use the **Open** and **Closed** toggle links above the list to switch between states.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+Each issue row shows the title, labels (colored badges), number, and comment count. At high magnification:
+
+- Issue titles are the largest text in each row and remain readable at 200%+ zoom.
+- Label badges use colored backgrounds with text inside. In Windows High Contrast mode, labels display with system border colors and readable text rather than colored backgrounds.
+- The **Open** and **Closed** toggle links above the list let you switch views. The active toggle is bold or underlined.
+- The comment count icon (a speech bubble) may be small at high zoom. It appears to the right of each issue row. Hover to see "N comments" tooltip.
+- Use `Ctrl+F` (browser Find) to search for a specific issue title if the list is long.
 
 </details>
 
@@ -246,10 +356,24 @@ is:open is:unread                   ← issues with unread activity
 
 Above the issue list, there is an **actions toolbar** with filter buttons for Labels, Milestones, Assignees, etc.
 
+> **Screen reader note:** The filter buttons do not indicate the current filter state. After applying a filter, the button text does not change to reflect what is selected. To verify which filters are active, check the search/filter bar text - it updates to show the active filter conditions (for example, `is:open label:accessibility`).
+
 <details>
 <summary>Visual / mouse users</summary>
 
 The filter bar sits above the issue list. Click **Label**, **Milestone**, or **Assignee** to open a dropdown, select the values you want, then click anywhere outside to close. The issue list updates immediately.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The filter bar sits above the issue list. At high magnification:
+
+- The **Label**, **Milestone**, and **Assignee** buttons may wrap to a second row. Each button opens a dropdown with searchable options.
+- Dropdown menus from filter buttons can extend below the visible viewport at high zoom. Scroll within the dropdown to see all options.
+- Type in the search field at the top of each dropdown to narrow the list (for example, type "accessibility" in the Label dropdown).
+- In Windows High Contrast mode, the selected filter values are indicated with a checkmark icon and system highlight color, not just a background color change.
 
 </details>
 
@@ -313,15 +437,15 @@ When you open an issue, the page structure is:
 [Issue title - h1]
 [Open/Closed status badge]
 [Author, timestamp, comment count]
----------------------------------
+─────────────────────────────────
 [Issue description - Main content]   ← the original post
 [Labels, Assignees sidebar - h3s]
----------------------------------
+─────────────────────────────────
 [Activity / Timeline]                ← comments and events
   [First comment - h3]
   [Second comment - h3]
   ...
----------------------------------
+─────────────────────────────────
 [Add a comment - landmark]
 [Comment text area]
 [Close issue / Submit button]
@@ -397,6 +521,20 @@ Other timeline events (label added, PR linked, issue closed) appear between comm
 5. Click the green **Comment** button to post
 
 To close the issue while commenting: click the arrow on the **Close issue** button and choose **Close with comment**.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The comment area is at the bottom of the issue page. At high magnification:
+
+1. Scroll to the bottom to find the **Leave a comment** text area. At 200%+ zoom, this may require significant scrolling past the timeline.
+2. The text area expands as you type. The formatting toolbar above it (bold, italic, code, etc.) wraps at high zoom but remains functional.
+3. The **Preview** tab next to **Write** lets you check Markdown rendering before posting.
+4. The green **Comment** button is full-width at high zoom and easy to target.
+5. **Keyboard shortcut:** Press `Ctrl+Enter` (Windows) or `Cmd+Return` (macOS) from inside the text area to submit the comment without finding the button.
+6. In Windows High Contrast mode, the text area border and the Comment button use system colors for clear visibility.
 
 </details>
 
@@ -503,6 +641,19 @@ For the full shortcut system, see [Screen Reader Cheat Sheet - GitHub Shortcuts 
 <summary>Visual / mouse users</summary>
 
 From the Issues list page, click the green **New issue** button in the top-right of the issue list. If the repository has templates, a template picker page appears - click **Get started** next to the template that fits your needs, or click **Open a blank issue** to skip templates.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The green **New issue** button is in the top-right of the issue list page. At high magnification:
+
+- At 200%+ zoom, the button may move below the search bar or wrap to its own line. It remains a prominent green button.
+- If the repository has issue templates, a template picker page appears with each template as a card. Template descriptions may truncate at high zoom. Hover over a truncated description for the full text.
+- The **Get started** button next to each template is small but uses standard link styling. Press `Tab` to move between templates and their Get started buttons.
+- **Open a blank issue** link appears at the bottom of the template list. At high zoom, scroll down to find it.
+- In Windows High Contrast mode, the New issue button uses the system button colors and the template cards have visible borders.
 
 </details>
 
@@ -915,6 +1066,6 @@ Go to the Learning Room repository and file a real issue:
 > *Today you are the triage engine. On Day 2, you understand the engine well enough to direct it.*
 
 
-*Next: [Working with Pull Requests](05-working-with-pull-requests.md)*
+*Next: [VS Code Accessibility](05-vscode-accessibility.md)*
 *Back: [The Learning Room](03-the-learning-room.md)*
-*Related: [Issue Templates Guide](15-issue-templates.md) | [Labels & Milestones](08-labels-milestones-projects.md) | [Culture & Etiquette](07-culture-etiquette.md)*
+*Related: [Issue Templates Guide](15-issue-templates.md) | [Labels & Milestones](09-labels-milestones-projects.md) | [Culture & Etiquette](08-culture-etiquette.md)*

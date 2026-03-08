@@ -7,46 +7,103 @@
 > Merge conflicts sound intimidating but are a normal, manageable part of collaborative development. This guide explains what conflicts are, how to read conflict markers, and how to resolve them - step by step.
 
 
-## Workshop Recommendation (Chapter 6)
+## Workshop Recommendation (Chapter 7)
 
-Chapter 6 uses **one controlled practice challenge** so students can learn conflict resolution without high-pressure scenarios.
+Chapter 7 uses **one controlled practice challenge** so students can learn conflict resolution without high-pressure scenarios.
 
 - **Challenge count:** 1
 - **Time:** under 10 minutes
 - **Evidence:** issue-linked PR and completion comment
-- **Pattern:** observe -> resolve -> verify
+- **Pattern:** observe, resolve, verify
 
-### Chapter 6 Challenge: Resolve Conflict Markers
+### Chapter 7 Challenge Set
+
+1. **Resolve conflict markers** - identify and clean up conflict markers in a practice file, then open a linked PR.
+
+> **Branch guidance for Chapter 7:** Use a short-lived feature branch: `fix/yourname-issueXX` (for example, `fix/maria-issue48`). The same pattern you used in Chapter 6.
+
+### Challenge 7.1 Step-by-Step: Resolve Conflict Markers
+
+**Goal:** Identify the three types of conflict markers in a practice file, decide which content to keep, remove the markers, and submit a clean PR.
+
+**Where you are working:** the `learning-room` repository on GitHub.com (web editor) or in VS Code if you cloned locally.
+
+**Before you start:** Open your **assigned Chapter 7 challenge issue** (the one titled "Chapter 7.1: Resolve Conflict Markers (@yourname)"). The issue description tells you which practice file contains the conflict markers.
 
 Practice sample: [`learning-room/docs/samples/chapter-6-conflict-practice-sample.md`](../learning-room/docs/samples/chapter-6-conflict-practice-sample.md)
 
-1. Open the assigned merge-conflict practice issue.
-2. Edit only the designated practice file/section.
-3. Remove conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) and keep the intended final content.
-4. Open PR with `Closes #XX` and complete with a short issue comment summary.
+1. Open the practice file specified in your challenge issue.
+2. Search the file for `<<<<<<<`. This is the **start marker** - it shows where the conflict begins.
+3. Read the content between `<<<<<<<` and `=======`. This is **your version** (the current branch).
+4. Read the content between `=======` and `>>>>>>>`. This is **their version** (the incoming branch).
+5. Decide which content to keep:
+   - Keep only your version, or
+   - Keep only their version, or
+   - Combine both versions into one clean paragraph.
+6. Delete all three marker lines:
+   - The `<<<<<<< HEAD` line (or similar)
+   - The `=======` separator line
+   - The `>>>>>>> branch-name` line
+7. Review the file to confirm no marker lines remain. Search for `<<<<<<<` again - there should be zero results.
+8. Commit your changes on a branch named `fix/yourname-issueXX`.
+9. Open a pull request with:
+   - Title: `fix: resolve conflict markers in [filename]`
+   - Body: Include `Closes #XX` (your challenge issue number) and a 1-2 sentence description of which content you kept and why.
+
+**Screen reader tip:** Use your screen reader's find command (`Ctrl+F` in browser, `Ctrl+H` in VS Code) to jump directly to `<<<<<<<`. The markers are plain text, so they are fully readable.
+
+**You are done when:** Your PR passes bot validation checks and contains no remaining conflict markers.
+
+### Completing Chapter 7: Submit Your Evidence
+
+When your PR is open and passing checks, post a comment on your assigned Chapter 7 challenge issue:
+
+```text
+Chapter 7 completed:
+- Challenge 7.1: Opened PR #[number] resolving conflict markers in [filename]
+- Content decision: kept [your version / their version / combined both] because [reason]
+```
 
 ### Expected Outcomes
 
-- Student can identify conflict markers immediately.
-- Student can remove markers and keep intended content.
-- Student can submit a clean, issue-linked PR after resolution.
+- Student can identify the three conflict marker lines (`<<<<<<<`, `=======`, `>>>>>>>`) immediately.
+- Student can read both sides of a conflict and make an intentional content decision.
+- Student can remove all markers and submit a clean, issue-linked PR.
 
 ### If You Get Stuck
 
-1. Pause and read marker blocks line by line before editing.
-2. Keep one side, or combine both sides when both lines are valid.
-3. Delete all marker lines (`<<<<<<<`, `=======`, `>>>>>>>`).
-4. Ask facilitator to sanity-check final content before opening PR.
+1. Can't find the markers? Use `Ctrl+F` and search for `<<<<<<<` - they are always in sets of three.
+2. Not sure which side to keep? Read both versions aloud. Pick the one that is clearer, or combine them.
+3. Accidentally deleted too much? Undo with `Ctrl+Z` and start the section over.
+4. PR bot says content is wrong? Double-check that zero marker lines remain - search for `<<<<<<<`, `=======`, and `>>>>>>>`.
+5. Ask facilitator to sanity-check your final content before opening the PR.
 
 ### Learning Moment
 
-Merge conflicts are not failures. They are a normal collaboration checkpoint and a chance to make an intentional content decision.
+Merge conflicts are not failures. They are a normal collaboration checkpoint and a chance to make an intentional content decision. In real open source projects, conflicts happen whenever two people edit near the same lines. The skill is not avoiding them - it is resolving them calmly and clearly.
 
-### Why this chapter is structured this way
+### Learning Pattern Used in This Chapter
 
-- Real conflicts can be unpredictable for new contributors.
-- Controlled practice keeps the experience safe and repeatable.
-- Students still get real issue and PR workflow practice.
+1. Start with a controlled, safe conflict (practice file with known markers).
+2. Learn to read the conflict structure (your version vs. their version).
+3. Make a deliberate content decision (not just deleting randomly).
+4. Submit clean evidence through the PR workflow.
+5. Build confidence for real conflicts in future contributions.
+
+
+### About Learning Cards in This Chapter
+
+This chapter provides learning cards: expandable blocks that offer perspective-specific guidance for different ways of working. Not every card appears at every step. Open the ones that match how you work.
+
+The following table describes the five learning card types used in this chapter.
+
+| Card | Who it helps | What it covers |
+| --- | --- | --- |
+| Visual / mouse | Sighted users navigating with a mouse or trackpad | Click targets, visual cues, color-coded conflict regions |
+| Low vision | Users with magnification, zoom, or high-contrast themes | Zoom-friendly navigation, high contrast marker visibility, enlargement tips |
+| NVDA / JAWS (Windows) | Screen reader users on Windows | Keystroke sequences, Focus and Browse mode, verbosity tips |
+| VoiceOver (macOS) | Screen reader users on macOS | VO key sequences, rotor navigation, interaction model |
+| CLI (git / gh) | Terminal users on any platform | Git and GitHub CLI commands for conflict detection and resolution |
 
 
 ## Local Git Alternative: Resolving Conflicts from Your Terminal
@@ -243,6 +300,17 @@ Scroll to the bottom of the Conversation tab. The conflict message appears as a 
 </details>
 
 <details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The conflict banner sits near the bottom of the Conversation tab, above the merge button area. If your browser zoom is at 200% or higher, you may need to scroll past lengthy comment threads to reach it.
+
+- The banner uses a yellow or orange background. In **Windows High Contrast** mode, it renders with the system alert color so it remains visible.
+- The **Resolve conflicts** button is a standard link-style button. If it is hard to target at high zoom, use `Tab` to reach it after the merge status section and press `Enter`.
+- If the button does not appear, you may lack write access to the repository. Ask the PR author or a maintainer for help.
+
+</details>
+
+<details>
 <summary>Screen reader users (NVDA / JAWS - Windows)</summary>
 
 1. Press `D` to reach the bottom of the Conversation tab
@@ -326,8 +394,21 @@ GitHub has a built-in conflict editor that you can use without any local tools.
 
 </details>
 
-<details>
-<summary>Screen reader users (NVDA / JAWS - Windows)</summary>
+<details><summary>Low vision users (zoom, high contrast)</summary>
+
+1. Open the conflict editor from the **Resolve conflicts** button on the PR Conversation tab.
+2. GitHub opens a monospace text editor. At 200% zoom or higher, the editor scrolls horizontally. Use `Shift+Scroll` or horizontal scrollbar to navigate wide lines.
+3. Conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) are displayed in highlighted bands. In high-contrast themes, the markers use distinct system colors for good visibility.
+4. The file list panel (left side) may collapse at high zoom levels. Look for a toggle or hamburger icon in the top-left corner to reopen it.
+5. Edit directly in the editor: delete unwanted lines, including all three marker lines.
+6. Click **Mark as resolved** in the top-right. At high zoom, this button may require horizontal scrolling to find. You can also `Tab` to reach it.
+7. After all files are resolved, click **Commit merge**.
+
+**Tip:** Increase your browser's minimum font size (Settings, Appearance, Font size) for a more comfortable editing experience in the conflict editor. This setting persists across GitHub pages.
+
+</details>
+
+<details><summary>Screen reader users (NVDA / JAWS - Windows)</summary>
 
 1. Activate the **Resolve conflicts** button from the PR Conversation tab
 2. GitHub opens the conflict editor - a full-page text editor
@@ -406,6 +487,25 @@ When your cursor is on a conflict region, VS Code shows **CodeLens action links*
 - **Compare Changes** - opens a side-by-side diff
 
 Click the link you want. The conflict markers disappear and your chosen content remains. Save the file with `Ctrl+S`.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+VS Code highlights conflict regions with colored background bands:
+
+- **Current Change** (your version) appears with a green-tinted background
+- **Incoming Change** (their version) appears with a blue-tinted background
+
+In high-contrast themes, these colors map to system theme colors that remain distinguishable. The **CodeLens action links** (Accept Current Change, Accept Incoming Change, Accept Both Changes, Compare Changes) appear as small text links above the conflict block.
+
+**Tips for comfort at high zoom:**
+
+- At 200% editor zoom (`Ctrl+=`), the CodeLens links remain clickable. If they feel small, use `Ctrl+Shift+P` and type `Merge Conflict: Accept Current` (or `Incoming`, `Both`) to trigger the same actions from the Command Palette without clicking.
+- Enable **Editor, Minimap: Enabled = false** in settings to reclaim horizontal space at high zoom.
+- Use `Ctrl+Shift+M` to open the Problems panel. After resolving markers, this panel confirms no remaining conflict errors.
+- Use `F8` (Next Problem) to jump between remaining conflict regions across the file without scrolling.
 
 </details>
 
@@ -591,6 +691,6 @@ Answer these three questions:
 > *Understanding conflict markers is not a stepping stone to letting AI handle conflicts. It is the skill that tells you when AI got it wrong.*
 
 
-*Next: [Culture and Etiquette](07-culture-etiquette.md)*
-*Back: [Working with Pull Requests](05-working-with-pull-requests.md)*
+*Next: [Culture and Etiquette](08-culture-etiquette.md)*
+*Back: [Working with Pull Requests](06-working-with-pull-requests.md)*
 *Related: [Git & Source Control in VS Code](11-git-source-control.md)*

@@ -23,8 +23,6 @@ Before starting Chapter 4 challenges, students should be able to:
 2. Explain issue -> branch -> PR -> review -> merge.
 3. Identify where bot feedback appears on PRs.
 
-![](images/learning-room-tree.svg)
-
 #### Description
 
 The learning-room is a single shared repository. It has a protected main branch, and each student opens pull requests against it. For example: Student A's PR #12 is open and assigned to Student B for review, Student B's PR #13 is assigned to Student C, Student C's PR #14 is assigned to Student A, and Student A's earlier PR #11 has already been merged. More PRs appear as students contribute.
@@ -129,7 +127,16 @@ When you join the workshop, the facilitator creates a **personal practice branch
 3. Push your practice branch to GitHub
 4. Open a pull request from your practice branch → `main`
 
-> **Note:** For GitHub web-based editing (Chapters 4-5), you can create temporary feature branches with descriptive names like `fix/welcome-todos` or `add/keyboard-shortcuts`. Your practice branch becomes essential when you start working locally with Git in Chapter 11.
+> **Which branch do I use and when?**
+>
+> | Chapter | Branch needed? | What to use |
+> |---------|---------------|-------------|
+> | Chapter 4 (Issues) | No | Work happens in issue threads directly. No branch or file editing required. |
+> | Chapter 6 (PRs, web editor) | Yes, auto-created | GitHub creates a branch when you click "Propose changes." Name it `fix/yourname-issueXX`. |
+> | Chapter 6 (PRs, local clone) | Yes, create manually | `git checkout -b fix/yourname-issueXX` from `main`. |
+> | Chapter 11+ (Local Git) | Yes | Use your `username-practice` branch or create `fix/yourname-issueXX` branches from `main`. |
+>
+> **Summary:** Chapter 4 needs no branch. Chapters 6-7 use short-lived `fix/` branches. Your `username-practice` branch becomes essential starting in Chapter 11 when you work locally with Git and VS Code.
 
 
 ## The Practice Files: What You Will Work On

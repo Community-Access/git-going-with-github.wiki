@@ -6,6 +6,8 @@
 
 > Pull requests are where your work becomes a contribution. This guide takes you through the full pull request workflow - from opening one to participating in review - using only your keyboard and screen reader.
 >
+> **Official GitHub Accessibility Guide:** GitHub publishes an NVDA-focused guide for working with pull requests using a screen reader at [Using GitHub Pull Requests with a Screen Reader](https://accessibility.github.com/documentation/guide/pull-requests/). This chapter covers the same material with additional perspectives (VoiceOver, low vision, CLI) and workshop-specific challenges. Use the official guide as a companion reference.
+>
 > **Screen reader note - New Files Changed Experience:** This guide uses GitHub's improved Files Changed experience, which adds proper ARIA landmark structure to the Files Changed tab, including the file tree and diff navigation. This feature may already be active for your account - it has been broadly rolled out and may no longer appear as a Feature Preview toggle at all.
 >
 > **To verify:** Activate the **User Menu** button (top-right of any GitHub page) → activate **"Feature preview"** → scan the list for **"New Files Changed Experience"**:
@@ -19,23 +21,106 @@
 > **Browse vs Focus Mode (NVDA):** Use **Browse Mode** (the default) for reading PR conversations, navigating headings, and reviewing diffs. Switch to **Focus Mode** (`NVDA+Space`) only when you need to type in comment boxes or search fields. Switch back to Browse Mode to resume navigation. Maximize your browser window for consistent landmark layout.
 
 
-## Workshop Recommendation (Chapter 5)
+## Workshop Recommendation (Chapter 6)
 
-Chapter 5 is the first **PR-validated chapter** where students convert issue work into merge-ready contributions.
+Chapter 6 is the first **PR-validated chapter** where students convert issue work into merge-ready contributions.
 
 - **Challenge count:** 3
 - **Time per challenge:** under 10 minutes each
 - **Evidence:** PR metadata, bot checks, and merged issue linkage
 - **Pattern:** small change -> linked PR -> green checks
 
-### Chapter 5 Challenge Set
+### Chapter 6 Challenge Set
 
-1. **Create one small branch change**
-   - Edit only the file required by your claimed issue.
-2. **Open a linked PR**
-   - Use PR template and include `Closes #XX`.
-3. **Pass required checks**
-   - Respond to bot feedback until required checks pass.
+1. **Create one small branch change** - edit a practice file on a new branch.
+2. **Open a linked PR** - use the PR template and include `Closes #XX`.
+3. **Pass required checks** - respond to bot feedback until all required checks pass.
+
+> **Branch guidance for Chapter 6:** This is the first chapter where you edit files and create branches. Use one of these two paths:
+>
+> - **Web editor (recommended for beginners):** When you edit a file on GitHub.com and click "Propose changes," GitHub creates a branch for you automatically. Name it `fix/yourname-issueXX` (for example, `fix/maria-issue42`).
+> - **Local Git (if you cloned in Block 0):** Create a feature branch with `git checkout -b fix/yourname-issueXX` from `main`. See the "Local Git Alternative" section below for the full command sequence.
+>
+> **Do NOT use your `username-practice` branch yet.** The practice branch is for Chapter 11 and beyond when you work locally with Git and VS Code. For Chapter 6, use a short-lived feature branch as described above.
+
+### Challenge 6.1 Step-by-Step: Create One Small Branch Change
+
+**Goal:** Edit one of the practice files and save your change on a new branch.
+
+**Where you are working:** the `learning-room` repository on GitHub.com, using the web editor.
+
+**Before you start:** Open your **assigned Chapter 6.1 challenge issue** (the one titled "Chapter 6.1: Create One Small Branch Change (@yourname)"). The issue description tells you which file to edit and what to fix.
+
+The Learning Room has three practice files with intentional problems. Your assigned issue points you to one of them:
+
+The following table summarizes the practice files in the learning-room, what each file contains, and the type of issues to look for.
+
+| File | What it contains | What to fix |
+|------|-----------------|-------------|
+| `docs/welcome.md` | Introduction to open source contribution | Three `[TODO]` sections where content is missing |
+| `docs/keyboard-shortcuts.md` | Screen reader shortcut reference tables | Intentional errors in shortcut references |
+| `docs/setup-guide.md` | Getting-started instructions | Broken links and incomplete steps |
+
+**Steps using the web editor:**
+
+1. In the `learning-room` repository, navigate to the file specified in your issue. Use the file tree or the "Go to file" button (`T` keyboard shortcut).
+2. Open the file and activate the **pencil icon** (Edit this file) button.
+   - Screen reader users (NVDA/JAWS): Press `B` to navigate buttons, find "Edit this file," and press `Enter`.
+   - VoiceOver users: Press `VO+U`, open Buttons rotor, find "Edit this file," and press `VO+Space`.
+3. The file opens in the web editor. Make your change. For example:
+   - If your issue is about a `[TODO]` section: replace the `[TODO]` placeholder with the requested content (one to three sentences).
+   - If your issue is about a broken link: find and correct the URL.
+   - If your issue is about a shortcut error: find and fix the incorrect value in the table.
+4. Keep your change small and focused. Edit only what the issue asks for.
+
+**Proposing your changes (this creates your branch):**
+
+5. After editing, activate the **Commit changes** button (green button above the editor).
+6. A dialog appears. In the **Branch name** field, type: `fix/yourname-issueXX` (replace `yourname` with your GitHub username, and `XX` with the issue number).
+7. Select **Create a new branch for this commit and start a pull request**.
+8. Activate **Propose changes**.
+
+**You are done when:** GitHub shows the "Open a pull request" page. Your file change is saved on a new branch. Continue to Challenge 6.2.
+
+### Challenge 6.2 Step-by-Step: Open a Linked PR
+
+**Goal:** Open a pull request that links to your challenge issue so it closes automatically on merge.
+
+**Where you are working:** the "Open a pull request" page that appeared after Challenge 6.1 (or navigate to Pull Requests tab and select "Compare and pull request").
+
+1. In the **Title** field, write a short description of your change. Examples:
+   - "Complete the Who Can Contribute section in welcome.md"
+   - "Fix broken accessibility settings link in setup-guide.md"
+   - "Correct NVDA modifier key in keyboard-shortcuts.md"
+2. In the **Body** field, use the PR template if one is provided. Make sure to include:
+   - A summary of what you changed and why (at least 50 characters).
+   - The line `Closes #XX` where `XX` is the number of your **assigned Chapter 6 challenge issue**.
+3. Verify the **base branch** is `main` and the **compare branch** is your `fix/yourname-issueXX` branch.
+4. Activate the **Create pull request** button.
+
+**You are done when:** Your PR appears in the Pull Requests list. The bot will begin running checks within about 30 seconds. Continue to Challenge 6.3.
+
+### Challenge 6.3 Step-by-Step: Pass Required Checks
+
+**Goal:** Read bot feedback, fix any issues it finds, and get all required checks to pass.
+
+**Where you are working:** the Conversation tab of your open pull request.
+
+1. Wait approximately 30 seconds after opening the PR. The bot posts a validation comment.
+2. Read the bot comment carefully. It checks:
+   - That your PR references an issue with `Closes #XX`.
+   - That your PR description is detailed enough (50+ characters).
+   - That your changed files are in the `learning-room/` folder.
+   - Accessibility checks: heading hierarchy, descriptive link text, valid alt text.
+3. If the bot reports failures:
+   - Open the changed file from the **Files changed** tab.
+   - Activate the pencil icon to edit the file again (directly on your branch).
+   - Fix the issue the bot identified.
+   - Commit the fix to the **same branch** (the bot re-runs automatically on each push).
+4. Repeat step 3 until all required checks show a green checkmark.
+5. When all checks pass, request a review from a peer or the facilitator.
+
+**You are done when:** The bot comment shows all required checks passed (green checkmarks). Your PR is ready for human review and merge.
 
 ### Expected Outcomes
 
@@ -59,6 +144,22 @@ A great PR is small, linked to an issue, and easy to review. Faster feedback bui
 - Scope is intentionally small.
 - Feedback is immediate and specific.
 - Success is visible (green checks + closed issue).
+
+
+### About Learning Cards in This Chapter
+
+This chapter provides learning cards: expandable blocks that offer perspective-specific guidance for different ways of working. Not every card appears at every step. Open the ones that match how you work.
+
+The following table describes the six learning card types used in this chapter.
+
+| Card | Who it helps | What it covers |
+| --- | --- | --- |
+| Visual / mouse | Sighted users navigating with a mouse or trackpad | Click targets, visual cues, layout orientation |
+| Low vision | Users with magnification, zoom, or high-contrast themes | Zoom-friendly navigation, finding controls at high magnification, high contrast visibility |
+| NVDA / JAWS (Windows) | Screen reader users on Windows | Keystroke sequences, Focus and Browse mode, landmark paths |
+| VoiceOver (macOS) | Screen reader users on macOS | VO key sequences, rotor usage, interaction model |
+| GitHub.com web | All users working in the browser | Browser-based workflows without local tools |
+| CLI (git / gh) | Terminal users on any platform | Git and GitHub CLI commands for PR management |
 
 
 ## Local Git Alternative: The Full Branch-Edit-PR Workflow
@@ -112,7 +213,7 @@ The GitHub CLI walks you through title, body, base branch, and reviewers.
 
 **What happens next is identical:** the Learning Room bot validates your PR, posts feedback, and you request a human reviewer - the same as the web workflow.
 
-> **Tip:** You can also use your `username-practice` branch instead of creating a feature branch. Switch to it with `git checkout username-practice` (replacing `username` with your GitHub username, all lowercase).
+> **Tip:** You can also create a named feature branch with `git checkout -b fix/yourname-issueXX` if you prefer that naming convention over the practice branch.
 
 </details>
 
@@ -143,6 +244,17 @@ A PR shows:
 <summary>Visual / mouse users</summary>
 
 Click the **Pull requests** tab in the repository navigation bar. The tab shows the count of open PRs. Click any PR title to open it.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The **Pull requests** tab is in the repository navigation bar near the top of the page. At 200% browser zoom or higher, the tab bar may wrap to a second line. The tab text includes the open PR count in parentheses.
+
+- In **Windows High Contrast** mode, the active tab is indicated by a system-colored underline, not just a color change.
+- At high magnification, use `Tab` to move through the repository navigation links if the tab bar is hard to target with a pointer.
+- Once in the PR list, PR titles are links with standard hover underlines. They remain clickable at any zoom level.
 
 </details>
 
@@ -218,7 +330,7 @@ A PR page has three main tabs:
 [ Conversation ] [ Commits ] [ Files changed ]
                                 ↑ tab bar landmark
 
---- Conversation Tab ----------------------------------------
+─── Conversation Tab ────────────────────────────────────────
 [PR description - authored by opener]
 [Status checks summary]
 [Activity / review thread]
@@ -227,11 +339,11 @@ A PR page has three main tabs:
 [Merge controls (for maintainers)]
 [Comment box]
 
---- Commits Tab ---------------------------------------------
+─── Commits Tab ─────────────────────────────────────────────
 [List of commits, grouped by date - h3 for dates]
 [Each commit as a list item with SHA, message, author]
 
---- Files Changed Tab ----------------------------------------
+─── Files Changed Tab ────────────────────────────────────────
 [File filter search]
 [File tree (left panel)]
 [Diff for each file - each file is a heading]
@@ -247,6 +359,18 @@ The Conversation, Commits, and Files changed tabs are in a “Pull request navig
 <summary>Visual / mouse users</summary>
 
 The three tabs - **Conversation**, **Commits**, and **Files changed** - appear just below the PR title. Click the tab you want. The active tab is underlined. The count on **Files changed** shows how many files were modified.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The PR tab bar sits just below the PR title and state badge. At high zoom levels:
+
+- The three tabs (**Conversation**, **Commits**, **Files changed**) may stack or wrap. Each tab remains a distinct clickable link.
+- The active tab is distinguished by an underline. In Windows High Contrast mode, the underline uses a system accent color for visibility.
+- The **Files changed** tab includes a count (for example, "Files changed 3"). This count is part of the link text, not a separate element.
+- If the tabs are hard to click at high magnification, use `Tab` key navigation from the PR title area to reach each tab link sequentially.
 
 </details>
 
@@ -330,6 +454,17 @@ Step 3: The reply text area appears - Focus Mode → type your reply
 Step 4: Ctrl+Enter to submit
 ```
 
+#### Resolving conversations
+
+When a review comment has been addressed, you can mark the conversation as resolved:
+
+1. Navigate to the conversation thread (`3` to jump between comment headings)
+2. `Tab` to the end of the thread to find the **"Resolve conversation"** button
+3. Press `Enter` to mark it resolved
+4. The conversation collapses and shows as "Resolved"
+
+Resolved conversations are still accessible - they collapse but can be expanded again. This helps both reviewers and authors track which feedback items have been addressed.
+
 
 ## Reading the Commits Tab
 
@@ -340,6 +475,35 @@ Step 3: I to navigate individual commits within a date group
 Step 4: Each commit: SHA link, message, author, [Verified] badge if signed
 Step 5: Enter on a commit to open its diff
 ```
+
+
+## Reading the Checks Tab
+
+The Checks tab shows the status of automated tests, CI workflows, and other verification processes running on your PR. It helps you verify whether your changes pass all required tests before merging.
+
+<details>
+<summary>Screen reader users (NVDA / JAWS - Windows)</summary>
+
+1. Navigate to the **"Pull request tabs"** landmark (`D`)
+2. Navigate between tab links (`K` or `Tab`) and activate "Checks"
+3. Press `D` to jump to the **"check suites"** section - this moves focus to the collapsed details button of the first check
+4. Press `B` or `Tab` to navigate between check buttons; each button is labeled with the check's name
+5. Press `Enter` or `Space` to expand a check and reveal its logs:
+   - Navigate through the check steps with `K` or `Tab`
+   - Activate a step for more details
+6. For a summary view: press `D` to navigate to the **"check run summary"** section
+
+</details>
+
+<details>
+<summary>Screen reader users (VoiceOver - macOS)</summary>
+
+1. `VO+U` -> Landmarks -> "Pull request tabs" -> activate "Checks"
+2. `VO+U` -> Landmarks -> navigate to "check suites" section
+3. `VO+Right` to move through check buttons, `VO+Space` to expand
+4. For summary: `VO+U` -> Landmarks -> "check run summary"
+
+</details>
 
 
 ## Reading the Files Changed Tab
@@ -356,6 +520,18 @@ The file tree lists every changed file. Use it to jump directly to a specific fi
 <summary>Visual / mouse users</summary>
 
 The file tree panel is on the left side of the Files Changed tab. It lists every modified file. Click a filename to scroll the diff view to that file. You can collapse or expand folders by clicking the arrow. Type in the filter box at the top to narrow the file list.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The file tree panel is on the left side of the Files Changed tab. At 200% zoom or higher:
+
+- The panel may collapse into a toggle button or hamburger menu. Look for a sidebar toggle icon in the top-left area of the Files Changed tab.
+- File names in the tree may be truncated. Hover over a truncated name to see the full path in a tooltip.
+- The filter box at the top of the file tree lets you type a filename to narrow the list. This is faster than scrolling through a long file list at high magnification.
+- Each file entry shows an icon indicating the change type (added, modified, deleted). In high-contrast themes, these icons use distinct system colors rather than relying on green/red alone.
 
 </details>
 
@@ -401,13 +577,31 @@ Each file’s diff shows added lines in green and removed lines in red. Scroll t
 </details>
 
 <details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The diff view uses color-coded backgrounds: green for added lines, red for removed lines, and white or grey for unchanged context.
+
+**Tips for reading diffs at high magnification:**
+
+- Enable **Split diff** view (dropdown at the top of Files Changed tab) to see old and new versions side-by-side. At very high zoom, **Unified diff** may be more comfortable because it uses a single column.
+- Each line has a `+` or `-` prefix in addition to the color. In Windows High Contrast mode, the color backgrounds are replaced with system contrast colors and the `+`/`-` prefixes remain visible.
+- Use `Ctrl+F` (browser Find) to search for specific text within the visible diffs. This is often faster than scrolling through long diffs at high zoom.
+- Line numbers appear on the left margin. At extreme zoom levels, these may overlap the code text. Hover over a line number to see the full number in a tooltip.
+- To collapse a long diff and reduce visual clutter, click the arrow next to the file heading.
+
+</details>
+
+<details>
 <summary>Screen reader users (NVDA / JAWS)</summary>
 
 1. `T` to jump to the next diff table
 2. Switch to Focus Mode: `Insert+Space` (NVDA) or `Insert+Z` (JAWS)
-3. `↓` to move through lines one by one
+3. `Ctrl+Alt+↓` to move down one row (next diff line), `Ctrl+Alt+↑` to move up
 4. `Ctrl+Alt+→` to read across columns (line number | change type | content)
 5. The screen reader reads: “+  Add accessible name to submit button”
+6. Collapsed sections contain unchanged code. Focus the expand/disclosure control and activate it (`Enter` or `Space`) to reveal the hidden lines.
+
+> **Tip:** You can also use `↓` and `↑` in Focus Mode for simpler line-by-line reading when you don’t need column-level detail. Use `NVDA+F7` to get a headings overview of all changed files before diving into individual diffs.
 
 </details>
 
@@ -426,6 +620,17 @@ Each file’s diff shows added lines in green and removed lines in red. Scroll t
 <summary>Visual / mouse users</summary>
 
 Hover over any line in the diff - a blue `+` button appears on the left margin. Click it to open a comment box for that line. Type your comment, then click **Add single comment** (posts immediately) or **Start a review** (batches the comment with others). To select a range of lines, click and drag across the line numbers on the left.
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The inline comment button (a blue `+` icon) appears on hover near the left margin of each diff line. At high magnification:
+
+- The `+` button can be small and hard to target. **Keyboard alternative:** `Tab` into the diff line area, then press `Enter` on the focused line to open the comment box.
+- Once the comment box opens, it spans the full width of the diff area. At 200% zoom, you may need to scroll down to see the **Add single comment** and **Start a review** buttons below the text area.
+- In Windows High Contrast mode, the `+` button uses the system link color rather than blue, and the comment box border uses the system window frame color.
 
 </details>
 
@@ -527,6 +732,8 @@ Step 4: Bad: "Fix bugs"
 Step 1: Tab to the body text area
 Step 2: Focus Mode → type using the PR template (if provided)
 ```
+
+> **Copilot can write your PR description:** If your account has Copilot access, a **"Copilot actions"** button appears in the description toolbar. Activate it to open a menu with options to generate a summary of your changes or an outline of the most important changes in the PR. Screen reader users: `Tab` from the description text area to find the "Copilot actions" button, then press `Enter` to open the menu and `↑/↓` to choose an option.
 
 If no template, use this structure:
 
@@ -689,6 +896,18 @@ After adding your inline comments via “Start a review,” you must submit the 
 3. Optionally type a summary comment
 4. Select your verdict by clicking the radio button
 5. Click **Submit review**
+
+</details>
+
+<details>
+<summary>Low vision users (zoom, high contrast)</summary>
+
+The **Finish your review** button is in the top-right area of the Files Changed tab. It shows a badge with the number of pending comments. At high magnification:
+
+- The button may scroll off-screen to the right. Use horizontal scrolling or press `Tab` from the page top to cycle through focusable elements until you reach it.
+- When clicked, a popover appears with a summary text area and three radio buttons (**Comment**, **Approve**, **Request changes**). At 200%+ zoom, the popover may extend below the visible viewport. Scroll down within the popover to see the **Submit review** button.
+- The radio buttons are standard HTML radio buttons. In Windows High Contrast mode, the selected radio button uses the system highlight color.
+- **Keyboard shortcut:** If the button is hard to find visually, press `Ctrl+Shift+Enter` from within any review comment text area to open the submit review dialog directly.
 
 </details>
 
@@ -899,6 +1118,8 @@ gh pr merge 42 --auto --squash
 - The source branch can be deleted - a "Delete branch" button appears
 - Any linked issues with `Closes #N` in the description are automatically closed
 
+> **Screen reader tip - deleting the branch after merge:** Navigate to the "Add a comment" section (`D`), then press `Shift+B` to navigate backwards to the **"Delete branch"** button and activate it. This keeps your repository clean by removing the now-merged feature branch.
+
 
 ## Auto-Merge - Merging When You Can't Wait Around
 
@@ -978,7 +1199,7 @@ Merge box → Tab → "Disable auto-merge" button → Enter
 ```text
 1. You will see a "This branch has conflicts that must be resolved" message near the bottom
 2. Tab to "Resolve conflicts" button → GitHub opens a web conflict editor
-3. The editor shows conflict markers - see Merge Conflicts guide (06-merge-conflicts.md)
+3. The editor shows conflict markers - see Merge Conflicts guide (07-merge-conflicts.md)
 4. Edit the file to resolve → Mark as resolved → Commit merge
 ```
 
@@ -1025,6 +1246,6 @@ Go to the Learning Room repository's Pull Requests tab and find any open or rece
 > *The agent documents the diff. You bring the context that no diff can contain.*
 
 
-*Next: [Merge Conflicts](06-merge-conflicts.md)*
-*Back: [Working with Issues](04-working-with-issues.md)*
-*Related: [Accessible Code Review](14-accessible-code-review.md) | [Screen Reader Cheat Sheet](appendix-b-screen-reader-cheatsheet.md) | [Culture & Etiquette](07-culture-etiquette.md) | [GitHub Actions](appendix-q-github-actions-workflows.md)*
+*Next: [Merge Conflicts](07-merge-conflicts.md)*
+*Back: [VS Code Accessibility](05-vscode-accessibility.md)*
+*Related: [Accessible Code Review](14-accessible-code-review.md) | [Screen Reader Cheat Sheet](appendix-b-screen-reader-cheatsheet.md) | [Culture & Etiquette](08-culture-etiquette.md) | [GitHub Actions](appendix-q-github-actions-workflows.md)*
